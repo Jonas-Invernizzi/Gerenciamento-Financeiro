@@ -110,7 +110,7 @@ class MovimentacoesTest extends TestCase
             ->assertSee('Mercado do mês')
             ->assertSee('Mercado • Hoje')
             ->assertSee('− R$ 186,42')
-            ->assertSee('Conta principal');
+            ->assertDontSee('Conta principal');
     }
 
     public function test_campos_obrigatorios(): void
@@ -294,7 +294,8 @@ class MovimentacoesTest extends TestCase
         $this->actingAs($usuario)
             ->get('/movimentacoes')
             ->assertSeeInOrder(['Entradas em', 'R$ 1.100,00', '+10% no período'])
-            ->assertSeeInOrder(['Saídas em', 'R$ 300,00', '1 lançamento'])
+            ->assertSeeInOrder(['Saídas em', 'R$ 300,00'])
+            ->assertDontSee('1 lançamento')
             ->assertSeeInOrder(['Balanço do mês', 'R$ 800,00', 'Positivo']);
     }
 }

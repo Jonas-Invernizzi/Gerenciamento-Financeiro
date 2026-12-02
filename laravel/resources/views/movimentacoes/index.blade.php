@@ -26,9 +26,7 @@
             <div>
                 <small>Entradas em {{ $mes }}</small>
                 <strong>R$ {{ number_format($entradas, 2, ',', '.') }}</strong>
-                @if ($variacao === null)
-                    <em class="neutro">Sem dados do mês passado</em>
-                @else
+                @if ($variacao !== null)
                     <em @class(['negativo' => $variacao < 0])>{{ $variacao > 0 ? '+' : '' }}{{ $variacao }}% no período</em>
                 @endif
             </div>
@@ -38,7 +36,6 @@
             <div>
                 <small>Saídas em {{ $mes }}</small>
                 <strong>R$ {{ number_format($saidas, 2, ',', '.') }}</strong>
-                <em class="neutro">{{ $lancamentos }} {{ $lancamentos == 1 ? 'lançamento' : 'lançamentos' }}</em>
             </div>
         </article>
         <article>
@@ -55,13 +52,6 @@
 
     <div class="lista">
         <div class="filtros">
-            <form action="{{ route('movimentacoes') }}" method="GET" class="filtros__busca">
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-                @if ($tipo)
-                    <input type="hidden" name="tipo" value="{{ $tipo }}">
-                @endif
-                <input type="search" name="busca" value="{{ $busca }}" placeholder="Buscar movimentação" aria-label="Buscar movimentação">
-            </form>
             <div class="filtros__tipos">
                 <a href="{{ route('movimentacoes', ['busca' => $busca]) }}" @class(['ativo' => $tipo != 'entrada' && $tipo != 'saida'])>Todas</a>
                 <a href="{{ route('movimentacoes', ['tipo' => 'entrada', 'busca' => $busca]) }}" @class(['ativo' => $tipo == 'entrada'])>Entradas</a>
@@ -87,7 +77,6 @@
                         <strong>{{ $movimentacao->descricao }}</strong>
                         <small>{{ $movimentacao->categoria }} • {{ $movimentacao->dataCurta() }}</small>
                     </div>
-                    <span>Conta principal</span>
                     <b @class(['positivo' => $movimentacao->tipo == 'entrada'])>{{ $movimentacao->valorFormatado() }}</b>
                     <a href="{{ route('movimentacoes.editar', $movimentacao) }}" aria-label="Opções para {{ $movimentacao->descricao }}">
                         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
