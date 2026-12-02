@@ -31,7 +31,6 @@ class VisaoGeralTest extends TestCase
         $usuario->movimentacoes()->create(array_merge([
             'descricao' => 'Mercado do mês',
             'tipo' => 'saida',
-            'categoria' => 'Mercado',
             'valor' => 100,
             'data' => now(),
         ], $mudar));
@@ -94,9 +93,9 @@ class VisaoGeralTest extends TestCase
     public function test_calcula_saldo_entradas_e_saidas(): void
     {
         $usuario = $this->usuario();
-        $this->movimentacao($usuario, ['tipo' => 'entrada', 'categoria' => 'Salário', 'valor' => 1000]);
+        $this->movimentacao($usuario, ['tipo' => 'entrada', 'valor' => 1000]);
         $this->movimentacao($usuario, ['valor' => 300]);
-        $this->movimentacao($usuario, ['tipo' => 'entrada', 'categoria' => 'Salário', 'valor' => 500, 'data' => now()->subMonths(2)]);
+        $this->movimentacao($usuario, ['tipo' => 'entrada', 'valor' => 500, 'data' => now()->subMonths(2)]);
 
         $this->actingAs($usuario)
             ->get('/visao-geral')
@@ -121,7 +120,7 @@ class VisaoGeralTest extends TestCase
     public function test_orcamento_usa_as_entradas_do_mes_como_limite(): void
     {
         $usuario = $this->usuario();
-        $this->movimentacao($usuario, ['tipo' => 'entrada', 'categoria' => 'Salário', 'valor' => 1000]);
+        $this->movimentacao($usuario, ['tipo' => 'entrada', 'valor' => 1000]);
         $this->movimentacao($usuario, ['valor' => 250]);
 
         $this->actingAs($usuario)
@@ -133,7 +132,7 @@ class VisaoGeralTest extends TestCase
     public function test_avisa_quando_gasta_mais_do_que_entrou(): void
     {
         $usuario = $this->usuario();
-        $this->movimentacao($usuario, ['tipo' => 'entrada', 'categoria' => 'Salário', 'valor' => 100]);
+        $this->movimentacao($usuario, ['tipo' => 'entrada', 'valor' => 100]);
         $this->movimentacao($usuario, ['valor' => 150]);
 
         $this->actingAs($usuario)

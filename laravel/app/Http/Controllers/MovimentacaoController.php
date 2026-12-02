@@ -6,12 +6,9 @@ use App\Models\Movimentacao;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rule;
 
 class MovimentacaoController extends Controller
 {
-    private $categorias = ['Mercado', 'Alimentação', 'Casa', 'Transporte', 'Saúde', 'Educação', 'Lazer', 'Assinaturas', 'Salário', 'Transferência', 'Outros'];
-
     public function index(Request $request)
     {
         $usuario = Auth::user();
@@ -58,7 +55,7 @@ class MovimentacaoController extends Controller
             'data' => now(),
         ]);
 
-        return view('movimentacoes.form', ['movimentacao' => $movimentacao, 'categorias' => $this->categorias]);
+        return view('movimentacoes.form', ['movimentacao' => $movimentacao]);
     }
 
     public function salvar(Request $request)
@@ -76,7 +73,7 @@ class MovimentacaoController extends Controller
             abort(404);
         }
 
-        return view('movimentacoes.form', ['movimentacao' => $movimentacao, 'categorias' => $this->categorias]);
+        return view('movimentacoes.form', ['movimentacao' => $movimentacao]);
     }
 
     public function atualizar(Request $request, Movimentacao $movimentacao)
@@ -106,7 +103,6 @@ class MovimentacaoController extends Controller
         $dados = $request->validate([
             'descricao' => 'required|string|max:255',
             'tipo' => 'required|in:entrada,saida',
-            'categoria' => ['required', Rule::in($this->categorias)],
             'valor' => 'required|numeric|min:0.01|max:99999999',
             'data' => 'required|date_format:d/m/Y|after_or_equal:01/01/2000|before_or_equal:31/12/2100',
         ], [
@@ -114,8 +110,6 @@ class MovimentacaoController extends Controller
             'descricao.max' => 'A descrição pode ter no máximo 255 caracteres.',
             'tipo.required' => 'Escolha se é uma entrada ou uma saída.',
             'tipo.in' => 'Escolha se é uma entrada ou uma saída.',
-            'categoria.required' => 'Escolha uma categoria.',
-            'categoria.in' => 'Escolha uma categoria da lista.',
             'valor.required' => 'Informe o valor.',
             'valor.numeric' => 'Informe um valor válido.',
             'valor.min' => 'O valor precisa ser maior que zero.',

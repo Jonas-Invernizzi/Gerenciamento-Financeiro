@@ -8,7 +8,7 @@ class Movimentacao extends Model
 {
     protected $table = 'movimentacoes';
 
-    protected $fillable = ['descricao', 'tipo', 'categoria', 'valor', 'data'];
+    protected $fillable = ['descricao', 'tipo', 'valor', 'data'];
 
     protected $casts = [
         'valor' => 'float',
@@ -26,9 +26,7 @@ class Movimentacao extends Model
             return 'verde';
         }
 
-        $cores = ['Assinaturas' => 'vermelho', 'Transporte' => 'roxo'];
-
-        return $cores[$this->categoria] ?? 'coral';
+        return 'coral';
     }
 
     public function valorFormatado(): string

@@ -234,8 +234,8 @@ class PlanejamentoTest extends TestCase
     public function test_projecao_usa_o_que_sobrou_no_mes(): void
     {
         $usuario = $this->usuario();
-        $usuario->movimentacoes()->create(['descricao' => 'Salário', 'tipo' => 'entrada', 'categoria' => 'Salário', 'valor' => 3000, 'data' => now()]);
-        $usuario->movimentacoes()->create(['descricao' => 'Aluguel', 'tipo' => 'saida', 'categoria' => 'Casa', 'valor' => 1000, 'data' => now()]);
+        $usuario->movimentacoes()->create(['descricao' => 'Salário', 'tipo' => 'entrada', 'valor' => 3000, 'data' => now()]);
+        $usuario->movimentacoes()->create(['descricao' => 'Aluguel', 'tipo' => 'saida', 'valor' => 1000, 'data' => now()]);
 
         $esperado = number_format(2000 * (13 - now()->month), 0, ',', '.');
 

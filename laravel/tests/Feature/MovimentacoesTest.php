@@ -32,7 +32,6 @@ class MovimentacoesTest extends TestCase
         return $usuario->movimentacoes()->create(array_merge([
             'descricao' => 'Mercado do mês',
             'tipo' => 'saida',
-            'categoria' => 'Mercado',
             'valor' => 186.42,
             'data' => now(),
         ], $mudar));
@@ -43,7 +42,6 @@ class MovimentacoesTest extends TestCase
         return array_merge([
             'descricao' => 'Salário',
             'tipo' => 'entrada',
-            'categoria' => 'Salário',
             'valor' => '4850.00',
             'data' => now()->format('d/m/Y'),
         ], $mudar);
@@ -108,7 +106,7 @@ class MovimentacoesTest extends TestCase
         $this->actingAs($usuario)
             ->get('/movimentacoes')
             ->assertSee('Mercado do mês')
-            ->assertSee('Mercado • Hoje')
+            ->assertSee('Hoje')
             ->assertSee('− R$ 186,42')
             ->assertDontSee('Conta principal');
     }
@@ -120,7 +118,6 @@ class MovimentacoesTest extends TestCase
             ->assertSessionHasErrors([
                 'descricao' => 'Informe uma descrição.',
                 'tipo' => 'Escolha se é uma entrada ou uma saída.',
-                'categoria' => 'Escolha uma categoria.',
                 'valor' => 'Informe o valor.',
                 'data' => 'Informe a data.',
             ]);
@@ -181,11 +178,11 @@ class MovimentacoesTest extends TestCase
         $this->assertSame(0, Movimentacao::count());
     }
 
-    public function test_tipo_e_categoria_precisam_ser_da_lista(): void
+    public function test_tipo_precisa_ser_da_lista(): void
     {
         $this->actingAs($this->usuario())
-            ->post('/movimentacoes', $this->dados(['tipo' => 'outro', 'categoria' => 'Qualquer coisa']))
-            ->assertSessionHasErrors(['tipo', 'categoria' => 'Escolha uma categoria da lista.']);
+            ->post('/movimentacoes', $this->dados(['tipo' => 'outro']))
+            ->assertSessionHasErrors(['tipo']);
 
         $this->assertSame(0, Movimentacao::count());
     }
@@ -206,7 +203,6 @@ class MovimentacoesTest extends TestCase
             ->put('/movimentacoes/' . $movimentacao->id, $this->dados([
                 'descricao' => 'Feira',
                 'tipo' => 'saida',
-                'categoria' => 'Mercado',
                 'valor' => '50.5',
             ]))
             ->assertRedirect(route('movimentacoes'))
@@ -258,7 +254,7 @@ class MovimentacoesTest extends TestCase
     {
         $usuario = $this->usuario();
         $this->movimentacao($usuario, ['descricao' => 'Conta de luz']);
-        $this->movimentacao($usuario, ['descricao' => 'Pagamento do freela', 'tipo' => 'entrada', 'categoria' => 'Transferência']);
+        $this->movimentacao($usuario, ['descricao' => 'Pagamento do freela', 'tipo' => 'entrada']);
 
         $this->actingAs($usuario)
             ->get('/movimentacoes?tipo=entrada')
@@ -286,10 +282,10 @@ class MovimentacoesTest extends TestCase
     public function test_resumo_conta_so_o_mes_atual(): void
     {
         $usuario = $this->usuario();
-        $this->movimentacao($usuario, ['tipo' => 'entrada', 'categoria' => 'Salário', 'valor' => 1100]);
+        $this->movimentacao($usuario, ['tipo' => 'entrada', 'valor' => 1100]);
         $this->movimentacao($usuario, ['valor' => 300]);
         $this->movimentacao($usuario, ['valor' => 999, 'data' => now()->subMonths(3)]);
-        $this->movimentacao($usuario, ['tipo' => 'entrada', 'categoria' => 'Salário', 'valor' => 1000, 'data' => now()->startOfMonth()->subMonth()]);
+        $this->movimentacao($usuario, ['tipo' => 'entrada', 'valor' => 1000, 'data' => now()->startOfMonth()->subMonth()]);
 
         $this->actingAs($usuario)
             ->get('/movimentacoes')
