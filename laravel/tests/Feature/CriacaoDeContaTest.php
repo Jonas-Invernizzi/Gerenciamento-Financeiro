@@ -23,7 +23,6 @@ class CriacaoDeContaTest extends TestCase
             'nome' => 'Maria Souza',
             'email' => 'maria@email.com',
             'senha' => 'segredo123',
-            'termos' => '1',
         ], $mudar);
     }
 
@@ -31,10 +30,12 @@ class CriacaoDeContaTest extends TestCase
     {
         $this->get('/register')
             ->assertOk()
-            ->assertSee('Crie sua conta');
+            ->assertSee('Crie sua conta')
+            ->assertDontSee('Termos de Uso')
+            ->assertDontSee('Política de Privacidade');
     }
 
-    public function test_cria_conta_e_volta_para_o_login(): void
+    public function test_cria_conta_sem_termos_e_volta_para_o_login(): void
     {
         $resposta = $this->post('/register', $this->dados());
 
@@ -64,16 +65,6 @@ class CriacaoDeContaTest extends TestCase
     {
         $this->post('/register', $this->dados(['senha' => '1234567']))
             ->assertSessionHasErrors(['senha' => 'A senha precisa ter pelo menos 8 caracteres.']);
-
-        $this->assertSame(0, Usuario::count());
-    }
-
-    public function test_precisa_aceitar_os_termos(): void
-    {
-        $dados = $this->dados();
-        unset($dados['termos']);
-
-        $this->post('/register', $dados)->assertSessionHasErrors('termos');
 
         $this->assertSame(0, Usuario::count());
     }

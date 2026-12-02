@@ -27,15 +27,6 @@
                 Organize sua vida financeira sem planilhas complicadas e tome decisões melhores todos os dias.
             </p>
 
-            <div class="stat">
-                <span class="stat__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9 20V4M14 20v-8M19 20v-5M3 20h18"/></svg>
-                </span>
-                <div>
-                    <strong class="stat__value">+12% este mês</strong>
-                    <span class="stat__label">Economia média dos nossos usuários</span>
-                </div>
-            </div>
         </div>
 
         <p class="brand__footer">Simples. Seguro. Feito para você.</p>
@@ -82,33 +73,13 @@
                     </div>
                 </div>
 
-                <div class="form__row">
-                    <label class="check">
-                        <input type="checkbox" name="remember">
-                        <span>Lembrar de mim</span>
-                    </label>
-                    <a href="#" class="link">Esqueci minha senha</a>
-                </div>
-
                 <button type="submit" class="btn btn--primary">
                     Entrar
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </button>
-
-                <div class="divider"><span>ou</span></div>
-
-                <a href="#" class="btn btn--outline">
-                    <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.6h11.9c-.5 2.8-2.1 5.1-4.5 6.7v5.6h7.3c4.3-3.9 6.4-9.7 6.4-16.4Z"/><path fill="#34A853" d="M24 46c6.1 0 11.2-2 14.9-5.5l-7.3-5.6c-2 1.4-4.6 2.2-7.6 2.2-5.9 0-10.8-4-12.6-9.3H3.9v5.8C7.6 40.9 15.2 46 24 46Z"/><path fill="#FBBC05" d="M11.4 28c-.5-1.4-.7-2.8-.7-4.3s.3-2.9.7-4.3v-5.8H3.9C2.4 16.6 1.5 20.2 1.5 24s.9 7.4 2.4 10.4l7.5-6.4Z"/><path fill="#EA4335" d="M24 10.4c3.3 0 6.3 1.1 8.7 3.4l6.5-6.5C35.2 3.6 30.1 1.5 24 1.5 15.2 1.5 7.6 6.6 3.9 14l7.5 5.8c1.8-5.3 6.7-9.4 12.6-9.4Z"/></svg>
-                    Continuar com Google
-                </a>
             </form>
 
             <p class="signup">Ainda não tem uma conta? <a href="{{ route('register') }}" class="link">Criar conta</a></p>
-
-            <p class="secure">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-                Seus dados estão protegidos com criptografia
-            </p>
         </div>
     </section>
 </main>

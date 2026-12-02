@@ -27,15 +27,6 @@
                 Organize sua vida financeira sem planilhas complicadas e tome decisões melhores todos os dias.
             </p>
 
-            <div class="stat">
-                <span class="stat__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9 20V4M14 20v-8M19 20v-5M3 20h18"/></svg>
-                </span>
-                <div>
-                    <strong class="stat__value">+12% este mês</strong>
-                    <span class="stat__label">Economia média dos nossos usuários</span>
-                </div>
-            </div>
         </div>
 
         <p class="brand__footer">Simples. Seguro. Feito para você.</p>
@@ -90,17 +81,6 @@
                     </div>
                     @error('senha')
                         <span class="field__error" id="senha-erro">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="terms">
-                    <label class="check">
-                        <input type="checkbox" name="termos" value="1" @checked(old('termos'))
-                            @error('termos') aria-invalid="true" aria-describedby="termos-erro" @enderror>
-                        <span>Li e concordo com os <a href="#" class="link">Termos de Uso</a> e a <a href="#" class="link">Política de Privacidade</a>.</span>
-                    </label>
-                    @error('termos')
-                        <span class="field__error" id="termos-erro">{{ $message }}</span>
                     @enderror
                 </div>
 

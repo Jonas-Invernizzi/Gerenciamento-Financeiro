@@ -103,27 +103,6 @@ a { text-decoration: none; }
     color: rgba(255, 255, 255, .85);
 }
 
-.stat {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 18px 12px 18px;
-    border: 1px solid rgba(255, 255, 255, .12);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, .06);
-}
-.stat__icon {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, .08);
-    color: var(--mint);
-}
-.stat__value { display: block; font-size: 14px; font-weight: 700; }
-.stat__label { display: block; margin-top: 2px; font-size: 11.5px; color: rgba(255, 255, 255, .7); }
-
 .brand__footer { position: relative; z-index: 1; margin: 0; font-size: 12px; letter-spacing: .04em; color: rgba(255, 255, 255, .65); }
 
 /* ---------- Formulário ---------- */
@@ -195,15 +174,6 @@ a { text-decoration: none; }
 .input__toggle:hover { color: var(--green-600); }
 .input__toggle:focus-visible { outline: 2px solid var(--green-600); }
 
-.form__row { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 22px; font-size: 12.5px; }
-
-.check { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; }
-.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--green-600); }
-
-.terms { margin: 2px 0 22px; font-size: 12.5px; }
-.terms .check { align-items: flex-start; line-height: 1.4; }
-.terms .check input { flex-shrink: 0; margin-top: 1px; }
-
 .link { font-weight: 700; color: var(--green-600); }
 .link:hover { text-decoration: underline; }
 .link:focus-visible { outline: 2px solid var(--green-600); outline-offset: 2px; border-radius: 3px; }
@@ -232,15 +202,7 @@ a { text-decoration: none; }
 }
 .btn--primary:hover { background: var(--green-700); }
 
-.btn--outline { color: var(--text); background: var(--white); border: 1px solid var(--border); }
-.btn--outline:hover { background: #f6f9f9; }
-
-.divider { display: flex; align-items: center; gap: 14px; margin: 22px 0; font-size: 11px; color: #8fa09e; }
-.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
 .signup { margin: 28px 0 22px; text-align: center; font-size: 12.5px; color: var(--muted); }
-
-.secure { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font-size: 10.5px; color: #8fa09e; }
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 900px) {

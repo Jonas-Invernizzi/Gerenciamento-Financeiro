@@ -19,7 +19,6 @@
         <div class="alerta" role="status">{{ session('status') }}</div>
     @endif
 
-    @php $balanco = $entradas - $saidas; @endphp
     <div class="resumo">
         <article>
             <span class="resumo__icone resumo__icone--entrada">↗</span>
@@ -36,16 +35,6 @@
             <div>
                 <small>Saídas em {{ $mes }}</small>
                 <strong>R$ {{ number_format($saidas, 2, ',', '.') }}</strong>
-            </div>
-        </article>
-        <article>
-            <span class="resumo__icone resumo__icone--balanco">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h14a2 2 0 0 1 2 2v11H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h13"/><path d="M16 11h6v5h-6a2.5 2.5 0 0 1 0-5Z"/></svg>
-            </span>
-            <div>
-                <small>Balanço do mês</small>
-                <strong>R$ {{ number_format($balanco, 2, ',', '.') }}</strong>
-                <em @class(['negativo' => $balanco < 0])>{{ $balanco < 0 ? 'Negativo' : 'Positivo' }}</em>
             </div>
         </article>
     </div>
