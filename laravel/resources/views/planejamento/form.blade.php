@@ -48,21 +48,6 @@
                         @error('valor_guardado') aria-invalid="true" @enderror>
                     @error('valor_guardado') <em class="erro">{{ $message }}</em> @enderror
                 </label>
-                <label>
-                    <span>Prioridade</span>
-                    <select name="prioridade" @error('prioridade') aria-invalid="true" @enderror>
-                        <option value="alta" @selected(old('prioridade', $meta->prioridade) == 'alta')>Prioridade alta</option>
-                        <option value="media" @selected(old('prioridade', $meta->prioridade) == 'media')>Prioridade média</option>
-                        <option value="sonho" @selected(old('prioridade', $meta->prioridade) == 'sonho')>Sonho</option>
-                    </select>
-                    @error('prioridade') <em class="erro">{{ $message }}</em> @enderror
-                </label>
-                <label>
-                    <span>Previsão</span>
-                    <input type="text" name="prazo" value="{{ old('prazo', $meta->prazo?->format('d/m/Y')) }}" class="campo-data" placeholder="dd/mm/aaaa" maxlength="10" inputmode="numeric"
-                        @error('prazo') aria-invalid="true" @enderror>
-                    @error('prazo') <em class="erro">{{ $message }}</em> @enderror
-                </label>
             </div>
             <button type="submit" class="config__salvar">{{ $meta->exists ? 'Salvar alterações' : 'Criar meta' }}</button>
         </form>
@@ -78,20 +63,3 @@
         @endif
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        // coloca as barras sozinho: 26122026 vira 26/12/2026
-        document.querySelectorAll('.campo-data').forEach((campo) => {
-            campo.addEventListener('input', () => {
-                let numeros = campo.value.replace(/\D/g, '').slice(0, 8);
-                if (numeros.length > 4) {
-                    numeros = numeros.slice(0, 2) + '/' + numeros.slice(2, 4) + '/' + numeros.slice(4);
-                } else if (numeros.length > 2) {
-                    numeros = numeros.slice(0, 2) + '/' + numeros.slice(2);
-                }
-                campo.value = numeros;
-            });
-        });
-    </script>
-@endpush
