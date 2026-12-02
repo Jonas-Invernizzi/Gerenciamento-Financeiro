@@ -37,13 +37,6 @@
             @endforeach
         </nav>
 
-        <div class="sidebar__ajuda">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 4.8L18 10l-4.3 2.2L12 17l-1.7-4.8L6 10l4.3-2.2Z"/></svg>
-            <strong>Precisa de ajuda?</strong>
-            <span>A Norte está com você.</span>
-            <a href="#">Falar com suporte</a>
-        </div>
-
         <form action="{{ route('usuario.logout') }}" method="POST">
             @csrf
             <button type="submit" class="sidebar__sair">Sair da conta</button>
@@ -57,13 +50,6 @@
                 <p>Olá, {{ $usuario->primeiroNome() }}</p>
             </div>
             <div class="topbar__acoes">
-                <button type="button" class="icon-btn" aria-label="Buscar">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-                </button>
-                <button type="button" class="icon-btn icon-btn--aviso" aria-label="Notificações">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
-                    <i></i>
-                </button>
                 <a href="{{ route('perfil') }}" class="avatar-btn">
                     <span>{{ $usuario->iniciais() }}</span>
                     <div>
@@ -81,10 +67,6 @@
                     <span class="logo__mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24V8l16 16V8"/></svg></span>
                     <span class="logo__name">norte</span>
                 </a>
-                <button type="button" class="icon-btn icon-btn--aviso" aria-label="Notificações">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
-                    <i></i>
-                </button>
             </div>
             <div class="mobile-saudacao">
                 <small>{{ $hoje }}</small>

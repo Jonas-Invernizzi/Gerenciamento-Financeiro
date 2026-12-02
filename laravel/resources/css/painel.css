@@ -364,34 +364,10 @@ h1, h2, p { margin: 0; }
 .saldo__numeros .saldo__seta { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; font-size: 14px; }
 .saldo__numeros .saldo__seta--entrada { background: rgba(114, 213, 189, .14); color: #72d5bd; }
 .saldo__numeros .saldo__seta--saida { background: rgba(255, 156, 139, .13); color: #ff9c8b; }
-.saldo__rodape { display: flex; justify-content: space-between; padding: 10px 28px; background: rgba(0, 0, 0, .07); font-size: 9px; color: #93c0ba; }
 .saldo--oculto strong { filter: blur(7px); }
 
-.atalhos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
-.atalhos a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    height: 58px;
-    border: 1px solid #e2eae8;
-    border-radius: 14px;
-    background: var(--white);
-    color: #365d57;
-    font-size: 11px;
-    font-weight: 700;
-}
-.atalhos a span { display: flex; color: #0f8175; }
-
-.insight { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border: 1px solid #cfe9e3; border-radius: 14px; background: #eaf7f4; }
-.insight__icone { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--white); color: #148b7d; }
-.insight div { display: flex; flex: 1; align-items: center; gap: 12px; }
-.insight div > span { font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #168477; }
-.insight strong { font-size: 11px; font-weight: 500; color: #315a55; }
-.insight a { display: flex; align-items: center; gap: 4px; margin-left: auto; font-size: 10px; font-weight: 700; color: #0b786e; }
-
-.visao-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; margin-top: 18px; }
-.recentes, .orcamento { padding: 21px; border: 1px solid #e3eae8; border-radius: 17px; background: var(--white); }
+.visao-grid { margin-top: 18px; }
+.recentes { padding: 21px; border: 1px solid #e3eae8; border-radius: 17px; background: var(--white); }
 
 .secao-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
 .secao-topo span, .secao-topo small { display: block; }
@@ -407,20 +383,6 @@ h1, h2, p { margin: 0; }
 .recente__texto small { margin-top: 3px; font-size: 9px; color: #9aaaa7; }
 .recente > strong { font-size: 11px; }
 .recente > strong.positivo { color: #16816f; }
-
-.orcamento__grafico { position: relative; display: grid; place-items: center; width: 126px; height: 126px; margin: 12px auto 20px; border-radius: 50%; }
-.orcamento__grafico::before { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: var(--white); }
-.orcamento__grafico span { position: relative; text-align: center; }
-.orcamento__grafico b, .orcamento__grafico small { display: block; }
-.orcamento__grafico b { font: 700 22px Manrope, sans-serif; }
-.orcamento__grafico small { font-size: 9px; color: #91a5a1; }
-.orcamento__numeros { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 15px; text-align: center; }
-.orcamento__numeros div + div { border-left: 1px solid #e8edec; }
-.orcamento__numeros span, .orcamento__numeros strong { display: block; }
-.orcamento__numeros span { font-size: 9px; color: #98aaa7; }
-.orcamento__numeros strong { margin-top: 3px; font-size: 11px; color: #315750; }
-.orcamento__aviso { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; border-radius: 8px; background: #e9f6f2; color: #177e70; font-size: 9px; font-weight: 600; }
-.orcamento__aviso--fora { background: #fff0ed; color: #c85f53; }
 
 /* ---------- Planejamento ---------- */
 .projecao {
@@ -540,14 +502,6 @@ h1, h2, p { margin: 0; }
     .saldo__topo { padding: 23px 22px 19px; }
     .saldo__topo strong { font-size: 28px; }
     .saldo__numeros { justify-content: space-between; gap: 10px; padding: 0 22px 22px; }
-    .saldo__rodape { padding: 10px 22px; }
-    .atalhos { gap: 8px; }
-    .atalhos a { flex-direction: column; gap: 5px; height: 65px; font-size: 9px; }
-    .insight div { display: block; }
-    .insight strong { display: block; margin-top: 4px; line-height: 1.35; }
-    .insight a { margin: 7px 0 0; }
-    .visao-grid { display: block; }
-    .orcamento { margin-top: 16px; }
 
     .projecao { grid-template-columns: 1fr; padding: 23px; }
     .projecao__barras { height: 80px; padding-left: 0; }
