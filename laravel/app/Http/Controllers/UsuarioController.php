@@ -55,13 +55,16 @@ class UsuarioController extends Controller
             'senha.min' => 'A senha precisa ter pelo menos 8 caracteres.',
         ]);
 
-        Usuario::create([
+        $usuario = Usuario::create([
             'nome' => $dados['nome'],
             'email' => $dados['email'],
             'senha' => Hash::make($dados['senha']),
         ]);
 
-        return redirect()->route('login')->with('status', 'Conta criada! Agora é só entrar com seu e-mail e senha.');
+        Auth::login($usuario);
+        $request->session()->regenerate();
+
+        return redirect()->route('visao-geral');
     }
     public function logout(Request $request)
     {
