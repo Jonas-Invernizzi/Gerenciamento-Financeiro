@@ -19,27 +19,6 @@
         <div class="alerta" role="status">{{ session('status') }}</div>
     @endif
 
-    <section class="projecao">
-        <div>
-            <span>
-                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 4.8L18 10l-4.3 2.2L12 17l-1.7-4.8L6 10l4.3-2.2Z"/></svg>
-                Projeção Norte
-            </span>
-            @if ($projecao > 0)
-                <p>Mantendo seu ritmo atual, você pode guardar <strong>R$ {{ number_format($projecao, 0, ',', '.') }}</strong> até o fim do ano.</p>
-            @else
-                <p>Neste mês ainda não sobrou dinheiro. Registre suas entradas e saídas para ver quanto dá para guardar até o fim do ano.</p>
-            @endif
-            <a href="{{ route('movimentacoes') }}">
-                Ver minha projeção
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-        </div>
-        <div class="projecao__barras" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-    </section>
-
     <div class="metas-topo">
         <div>
             <h2>Minhas metas</h2>
