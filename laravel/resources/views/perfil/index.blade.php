@@ -20,11 +20,6 @@
             <span class="perfil__avatar">{{ $usuario->iniciais() }}</span>
             <p>{{ $usuario->nome }}</p>
             <small>{{ $usuario->email }}</small>
-            <span class="perfil__plano">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.7 4.8L18 10l-4.3 2.2L12 17l-1.7-4.8L6 10l4.3-2.2Z"/></svg>
-                Plano Norte Essencial
-            </span>
-            <button type="button" disabled title="Em breve">Alterar foto</button>
         </aside>
 
         <div class="config">
@@ -64,30 +59,6 @@
                     </label>
                 </div>
                 <button type="submit" class="config__salvar">Salvar alterações</button>
-            </form>
-
-            <div class="config__divisoria"></div>
-
-            <h2>Preferências e segurança</h2>
-
-            <form action="{{ route('perfil.preferencias') }}" method="POST" id="formPreferencias">
-                @csrf
-                @method('PUT')
-                <label class="config__linha">
-                    <span>
-                        <b>Notificações de gastos</b>
-                        <small>Receba alertas sobre movimentações importantes.</small>
-                    </span>
-                    <input type="checkbox" name="notificacoes_gastos" value="1" @checked($usuario->notificacoes_gastos)>
-                </label>
-                <label class="config__linha">
-                    <span>
-                        <b>Resumo semanal</b>
-                        <small>Uma visão rápida da sua semana financeira.</small>
-                    </span>
-                    <input type="checkbox" name="resumo_semanal" value="1" @checked($usuario->resumo_semanal)>
-                </label>
-                <noscript><button type="submit" class="config__salvar">Salvar preferências</button></noscript>
             </form>
 
             <details class="senha" @if ($errors->senha->any()) open @endif>
@@ -133,10 +104,3 @@
     </div>
 @endsection
 
-@push('scripts')
-    <script>
-        document.querySelectorAll('#formPreferencias input[type="checkbox"]').forEach((caixa) => {
-            caixa.addEventListener('change', () => document.getElementById('formPreferencias').submit());
-        });
-    </script>
-@endpush

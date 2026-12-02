@@ -47,7 +47,6 @@ class MovimentacaoController extends Controller
             'mes' => now()->locale('pt_BR')->translatedFormat('F'),
             'entradas' => $entradas,
             'saidas' => $saidas,
-            'lancamentos' => $doMes->where('tipo', 'saida')->count(),
             'variacao' => $variacao,
         ]);
     }
