@@ -296,6 +296,6 @@ class MovimentacoesTest extends TestCase
             ->assertSeeInOrder(['Entradas em', 'R$ 1.100,00', '+10% no período'])
             ->assertSeeInOrder(['Saídas em', 'R$ 300,00'])
             ->assertDontSee('1 lançamento')
-            ->assertSeeInOrder(['Balanço do mês', 'R$ 800,00', 'Positivo']);
+            ->assertDontSee('Balanço do mês');
     }
 }

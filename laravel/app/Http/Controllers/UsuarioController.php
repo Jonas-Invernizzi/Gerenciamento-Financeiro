@@ -44,7 +44,6 @@ class UsuarioController extends Controller
             'nome' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:usuarios',
             'senha' => 'required|string|min:8',
-            'termos' => 'accepted',
         ], [
             'nome.required' => 'Informe seu nome.',
             'nome.max' => 'O nome pode ter no máximo 255 caracteres.',
@@ -54,7 +53,6 @@ class UsuarioController extends Controller
             'email.unique' => 'Já existe uma conta com este e-mail.',
             'senha.required' => 'Crie uma senha.',
             'senha.min' => 'A senha precisa ter pelo menos 8 caracteres.',
-            'termos.accepted' => 'Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.',
         ]);
 
         Usuario::create([

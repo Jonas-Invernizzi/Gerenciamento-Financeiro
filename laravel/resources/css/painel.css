@@ -266,12 +266,11 @@ h1, h2, p { margin: 0; }
 }
 
 /* ---------- Movimentações ---------- */
-.resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.resumo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 18px; }
 .resumo article { display: flex; align-items: center; gap: 13px; padding: 19px; border: 1px solid var(--border); border-radius: 15px; background: var(--white); }
 .resumo__icone { display: grid; place-items: center; flex: none; width: 39px; height: 39px; border-radius: 12px; font-size: 15px; }
 .resumo__icone--entrada { background: #e5f5f1; color: #148474; }
 .resumo__icone--saida { background: #feeeeb; color: #dc6b59; }
-.resumo__icone--balanco { background: #edf1fa; color: #657cb0; }
 .resumo small, .resumo strong, .resumo em { display: block; }
 .resumo small { font-size: 8px; color: #8ca09c; }
 .resumo strong { margin-top: 3px; font: 700 15px Manrope, sans-serif; color: #2c514c; }
