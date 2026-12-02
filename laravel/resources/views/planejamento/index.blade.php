@@ -24,25 +24,12 @@
             <h2>Minhas metas</h2>
             <small>{{ $emAndamento }} {{ $emAndamento == 1 ? 'objetivo' : 'objetivos' }} em andamento</small>
         </div>
-        <a href="{{ route('planejamento', ['ordem' => 'prioridade']) }}">
-            Ordenar por prioridade
-        </a>
     </div>
 
     <div class="metas">
         @foreach ($metas as $meta)
             <article class="meta">
                 <div class="meta__topo">
-                    @if ($meta->prioridade == 'sonho')
-                        <span class="meta__icone meta__icone--sonho">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-                        </span>
-                    @else
-                        <span class="meta__icone">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-                        </span>
-                    @endif
-                    <span class="meta__selo">{{ $meta->selo() }}</span>
                     <a href="{{ route('planejamento.editar', $meta) }}" aria-label="Opções para {{ $meta->nome }}">
                         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
                     </a>
@@ -56,7 +43,7 @@
                     <span>de R$ {{ number_format($meta->valor_alvo, 0, ',', '.') }}</span>
                     <b>{{ $meta->porcentagem() }}%</b>
                 </div>
-                <div @class(['meta__barra', 'meta__barra--sonho' => $meta->prioridade == 'sonho'])>
+                <div class="meta__barra">
                     <i style="width: {{ $meta->porcentagem() }}%"></i>
                 </div>
 
@@ -65,12 +52,6 @@
                         <span>Faltam R$ {{ number_format($meta->falta(), 0, ',', '.') }}</span>
                     @else
                         <span>Meta concluída!</span>
-                    @endif
-
-                    @if ($meta->prazo)
-                        <span>Previsão: {{ $meta->prazo->locale('pt_BR')->translatedFormat('M. Y') }}</span>
-                    @else
-                        <span>Sem previsão</span>
                     @endif
                 </footer>
             </article>

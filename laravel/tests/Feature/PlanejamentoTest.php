@@ -32,10 +32,8 @@ class PlanejamentoTest extends TestCase
         return $usuario->metas()->create(array_merge([
             'nome' => 'Reserva de emergência',
             'descricao' => 'Proteção para 6 meses de despesas',
-            'prioridade' => 'alta',
             'valor_alvo' => 12000,
             'valor_guardado' => 8600,
-            'prazo' => '2027-09-01',
         ], $mudar));
     }
 
@@ -44,10 +42,8 @@ class PlanejamentoTest extends TestCase
         return array_merge([
             'nome' => 'Viagem para Portugal',
             'descricao' => 'Passagens, hospedagem e passeios',
-            'prioridade' => 'sonho',
             'valor_alvo' => '9500',
             'valor_guardado' => '4250',
-            'prazo' => '01/05/2028',
         ], $mudar);
     }
 
@@ -84,7 +80,10 @@ class PlanejamentoTest extends TestCase
             ->get('/planejamento/criar')
             ->assertOk()
             ->assertSee('Dados da meta')
-            ->assertSee('Criar meta');
+            ->assertSee('Criar meta')
+            ->assertDontSee('Prioridade')
+            ->assertDontSee('Previsão')
+            ->assertDontSee('name="prazo"', false);
     }
 
     public function test_cria_meta(): void
@@ -99,7 +98,6 @@ class PlanejamentoTest extends TestCase
         $meta = Meta::first();
         $this->assertSame($usuario->id, $meta->usuario_id);
         $this->assertSame('Viagem para Portugal', $meta->nome);
-        $this->assertSame('sonho', $meta->prioridade);
         $this->assertSame(9500.0, $meta->valor_alvo);
         $this->assertSame(4250.0, $meta->valor_guardado);
     }
@@ -107,11 +105,10 @@ class PlanejamentoTest extends TestCase
     public function test_valor_guardado_vazio_vira_zero(): void
     {
         $this->actingAs($this->usuario())
-            ->post('/planejamento', $this->dados(['valor_guardado' => '', 'prazo' => '', 'descricao' => '']));
+            ->post('/planejamento', $this->dados(['valor_guardado' => '', 'descricao' => '']));
 
         $meta = Meta::first();
         $this->assertSame(0.0, $meta->valor_guardado);
-        $this->assertNull($meta->prazo);
     }
 
     public function test_meta_aparece_com_o_progresso(): void
@@ -122,10 +119,11 @@ class PlanejamentoTest extends TestCase
         $this->actingAs($usuario)
             ->get('/planejamento')
             ->assertSee('Reserva de emergência')
-            ->assertSee('Prioridade alta')
+            ->assertDontSee('Prioridade')
             ->assertSeeInOrder(['R$ 8.600', 'de R$ 12.000', '72%'])
             ->assertSee('Faltam R$ 3.400')
-            ->assertSee('Previsão: set. 2027')
+            ->assertDontSee('Previsão')
+            ->assertDontSee('Sem previsão')
             ->assertSee('1 objetivo em andamento');
     }
 
@@ -135,7 +133,6 @@ class PlanejamentoTest extends TestCase
             ->post('/planejamento', [])
             ->assertSessionHasErrors([
                 'nome' => 'Dê um nome para a meta.',
-                'prioridade' => 'Escolha a prioridade.',
                 'valor_alvo' => 'Informe quanto você quer juntar.',
             ]);
 
@@ -148,43 +145,11 @@ class PlanejamentoTest extends TestCase
             ->post('/planejamento', $this->dados([
                 'valor_alvo' => '0',
                 'valor_guardado' => '-10',
-                'prioridade' => 'urgente',
             ]))
             ->assertSessionHasErrors([
                 'valor_alvo' => 'O valor da meta precisa ser de pelo menos R$ 1.',
                 'valor_guardado' => 'O valor guardado não pode ser negativo.',
-                'prioridade' => 'Escolha uma prioridade da lista.',
             ]);
-
-        $this->assertSame(0, Meta::count());
-    }
-
-    public function test_previsao_no_formato_dia_mes_ano(): void
-    {
-        $this->actingAs($this->usuario())
-            ->post('/planejamento', $this->dados(['prazo' => '26/12/2030']))
-            ->assertSessionHasNoErrors();
-
-        $this->assertSame('2030-12-26', Meta::first()->prazo->format('Y-m-d'));
-    }
-
-    public function test_previsao_invalida_da_erro(): void
-    {
-        $usuario = $this->usuario();
-
-        foreach (['2030-12-26', '31/02/2030', '26/12/10500'] as $prazo) {
-            $this->actingAs($usuario)
-                ->post('/planejamento', $this->dados(['prazo' => $prazo]))
-                ->assertSessionHasErrors(['prazo' => 'Informe uma data válida no formato dd/mm/aaaa.']);
-        }
-
-        $this->actingAs($usuario)
-            ->post('/planejamento', $this->dados(['prazo' => now()->subDay()->format('d/m/Y')]))
-            ->assertSessionHasErrors(['prazo' => 'A previsão não pode ser uma data que já passou.']);
-
-        $this->actingAs($usuario)
-            ->post('/planejamento', $this->dados(['prazo' => '01/01/2101']))
-            ->assertSessionHasErrors(['prazo' => 'A previsão precisa ser até 2100.']);
 
         $this->assertSame(0, Meta::count());
     }
@@ -198,13 +163,12 @@ class PlanejamentoTest extends TestCase
             ->get('/planejamento/' . $meta->id . '/editar')
             ->assertOk()
             ->assertSee('Editar meta')
-            ->assertSee('value="01/09/2027"', false)
+            ->assertDontSee('name="prazo"', false)
             ->assertSee('Reserva de emergência');
 
         $this->actingAs($usuario)
             ->put('/planejamento/' . $meta->id, $this->dados([
                 'nome' => 'Reserva de emergência',
-                'prioridade' => 'alta',
                 'valor_alvo' => '12000',
                 'valor_guardado' => '12000',
             ]))
@@ -255,20 +219,16 @@ class PlanejamentoTest extends TestCase
         $this->assertSame('Reserva de emergência', $meta->refresh()->nome);
     }
 
-    public function test_ordena_por_prioridade(): void
+    public function test_lista_metas_sem_prioridade_ou_ordenacao(): void
     {
         $usuario = $this->usuario();
-        $this->meta($usuario, ['nome' => 'Viagem dos sonhos', 'prioridade' => 'sonho']);
-        $this->meta($usuario, ['nome' => 'Trocar o celular', 'prioridade' => 'media']);
-        $this->meta($usuario, ['nome' => 'Pagar o cartão', 'prioridade' => 'alta']);
+        $this->meta($usuario, ['nome' => 'Primeira meta']);
+        $this->meta($usuario, ['nome' => 'Segunda meta']);
 
         $this->actingAs($usuario)
             ->get('/planejamento')
-            ->assertSeeInOrder(['Viagem dos sonhos', 'Trocar o celular', 'Pagar o cartão']);
-
-        $this->actingAs($usuario)
-            ->get('/planejamento?ordem=prioridade')
-            ->assertSeeInOrder(['Pagar o cartão', 'Trocar o celular', 'Viagem dos sonhos']);
+            ->assertSeeInOrder(['Primeira meta', 'Segunda meta'])
+            ->assertDontSee('Ordenar por prioridade');
     }
 
     public function test_projecao_usa_o_que_sobrou_no_mes(): void

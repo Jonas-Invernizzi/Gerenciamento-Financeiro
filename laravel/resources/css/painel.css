@@ -367,15 +367,11 @@ h1, h2, p { margin: 0; }
 .metas-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
 .metas-topo h2 { font: 700 15px Manrope, sans-serif; color: #2c504b; }
 .metas-topo small { font-size: 8px; color: #91a39f; }
-.metas-topo a { display: flex; align-items: center; gap: 5px; font-size: 8px; color: #80948f; }
 
 .metas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .meta, .meta-nova { min-height: 220px; padding: 20px; border: 1px solid var(--border); border-radius: 15px; background: var(--white); }
 
 .meta__topo { display: flex; align-items: center; }
-.meta__icone { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #e5f5f1; color: #118071; }
-.meta__icone--sonho { background: #feeeeb; color: #d66e5c; }
-.meta__selo { margin-left: 8px; padding: 4px 7px; border-radius: 5px; background: #eaf6f3; color: #178071; font-size: 7px; font-weight: 700; }
 .meta__topo a { display: grid; margin-left: auto; padding: 3px; color: #94a5a2; }
 
 .meta h3 { margin: 17px 0 4px; font: 700 12px Manrope, sans-serif; color: #294f49; }
@@ -388,7 +384,6 @@ h1, h2, p { margin: 0; }
 
 .meta__barra { height: 6px; margin-top: 8px; border-radius: 5px; background: #e8efed; }
 .meta__barra i { display: block; height: 100%; border-radius: inherit; background: #16a291; }
-.meta__barra--sonho i { background: #dd7562; }
 
 .meta footer { display: flex; justify-content: space-between; margin-top: 10px; font-size: 7px; color: #9aaba8; }
 
