@@ -35,12 +35,12 @@ class CriacaoDeContaTest extends TestCase
             ->assertDontSee('Política de Privacidade');
     }
 
-    public function test_cria_conta_sem_termos_e_volta_para_o_login(): void
+    public function test_cria_conta_e_redireciona_para_a_visao_geral(): void
     {
         $resposta = $this->post('/register', $this->dados());
 
-        $resposta->assertRedirect(route('login'));
-        $resposta->assertSessionHas('status');
+        $resposta->assertRedirect(route('visao-geral'));
+        $this->assertAuthenticated();
 
         $usuario = Usuario::where('email', 'maria@email.com')->first();
         $this->assertNotNull($usuario);
