@@ -45,16 +45,6 @@
                     @error('tipo') <em class="erro">{{ $message }}</em> @enderror
                 </label>
                 <label>
-                    <span>Categoria</span>
-                    <select name="categoria" @error('categoria') aria-invalid="true" @enderror>
-                        <option value="">Escolha uma categoria</option>
-                        @foreach ($categorias as $categoria)
-                            <option value="{{ $categoria }}" @selected(old('categoria', $movimentacao->categoria) == $categoria)>{{ $categoria }}</option>
-                        @endforeach
-                    </select>
-                    @error('categoria') <em class="erro">{{ $message }}</em> @enderror
-                </label>
-                <label>
                     <span>Data</span>
                     <input type="text" name="data" value="{{ old('data', $movimentacao->data?->format('d/m/Y')) }}" class="campo-data" placeholder="dd/mm/aaaa" maxlength="10" inputmode="numeric" required
                         @error('data') aria-invalid="true" @enderror>

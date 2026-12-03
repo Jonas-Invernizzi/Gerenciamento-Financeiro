@@ -40,7 +40,7 @@
                     <span class="letra letra--{{ $movimentacao->cor() }}">{{ $movimentacao->letra() }}</span>
                     <span class="recente__texto">
                         <strong>{{ $movimentacao->descricao }}</strong>
-                        <small>{{ $movimentacao->categoria }} • {{ $movimentacao->dataCurta() }}</small>
+                        <small>{{ $movimentacao->dataCurta() }}</small>
                     </span>
                     <strong @class(['positivo' => $movimentacao->tipo == 'entrada'])>{{ $movimentacao->valorFormatado() }}</strong>
                 </a>

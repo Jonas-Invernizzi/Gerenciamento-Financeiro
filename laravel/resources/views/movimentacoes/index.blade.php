@@ -64,7 +64,7 @@
                     <span class="letra letra--{{ $movimentacao->cor() }}">{{ $movimentacao->letra() }}</span>
                     <div>
                         <strong>{{ $movimentacao->descricao }}</strong>
-                        <small>{{ $movimentacao->categoria }} • {{ $movimentacao->dataCurta() }}</small>
+                        <small>{{ $movimentacao->dataCurta() }}</small>
                     </div>
                     <b @class(['positivo' => $movimentacao->tipo == 'entrada'])>{{ $movimentacao->valorFormatado() }}</b>
                     <a href="{{ route('movimentacoes.editar', $movimentacao) }}" aria-label="Opções para {{ $movimentacao->descricao }}">
