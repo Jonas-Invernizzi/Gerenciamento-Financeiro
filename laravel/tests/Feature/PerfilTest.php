@@ -86,6 +86,17 @@ class PerfilTest extends TestCase
             ->assertSessionHasErrors(['email' => 'Já existe uma conta com este e-mail.']);
     }
 
+    public function test_nao_aceita_email_sem_dominio_completo(): void
+    {
+        $usuario = $this->usuario();
+
+        $this->actingAs($usuario)
+            ->put('/perfil', ['nome' => 'Maria', 'email' => 'maria@email'])
+            ->assertSessionHasErrors(['email' => 'Informe um e-mail válido.']);
+
+        $this->assertSame('maria@email.com', $usuario->refresh()->email);
+    }
+
     public function test_salva_as_preferencias(): void
     {
         $usuario = $this->usuario();

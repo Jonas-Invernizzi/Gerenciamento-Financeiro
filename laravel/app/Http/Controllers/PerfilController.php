@@ -20,7 +20,7 @@ class PerfilController extends Controller
 
         $dados = $request->validate([
             'nome' => 'required|string|max:255',
-            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('usuarios')->ignore($usuario->id)],
+            'email' => ['required', 'string', 'email:rfc,filter', 'max:255', Rule::unique('usuarios')->ignore($usuario->id)],
             'telefone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9()+\-\s]{8,20}$/'],
             'cpf' => ['nullable', 'string', 'regex:/^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$/'],
         ], [

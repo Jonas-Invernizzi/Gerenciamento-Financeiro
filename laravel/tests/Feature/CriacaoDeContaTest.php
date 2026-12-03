@@ -69,6 +69,16 @@ class CriacaoDeContaTest extends TestCase
         $this->assertSame(0, Usuario::count());
     }
 
+    public function test_nao_aceita_email_sem_dominio_completo(): void
+    {
+        foreach (['maria@email', 'maria', 'maria@@email.com', 'maria@.com'] as $email) {
+            $this->post('/register', $this->dados(['email' => $email]))
+                ->assertSessionHasErrors(['email' => 'Informe um e-mail válido.']);
+        }
+
+        $this->assertSame(0, Usuario::count());
+    }
+
     public function test_conta_criada_consegue_entrar(): void
     {
         $this->post('/register', $this->dados());
