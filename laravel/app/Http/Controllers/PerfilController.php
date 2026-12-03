@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Rules\Cpf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -22,7 +23,7 @@ class PerfilController extends Controller
             'nome' => 'required|string|max:255',
             'email' => ['required', 'string', 'email:rfc,filter', 'max:255', Rule::unique('usuarios')->ignore($usuario->id)],
             'telefone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9()+\-\s]{8,20}$/'],
-            'cpf' => ['nullable', 'string', 'regex:/^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$/'],
+            'cpf' => ['nullable', 'string', new Cpf],
         ], [
             'nome.required' => 'Informe seu nome.',
             'nome.max' => 'O nome pode ter no máximo 255 caracteres.',
@@ -32,7 +33,6 @@ class PerfilController extends Controller
             'email.unique' => 'Já existe uma conta com este e-mail.',
             'telefone.max' => 'O telefone pode ter no máximo 20 caracteres.',
             'telefone.regex' => 'Informe um telefone válido.',
-            'cpf.regex' => 'Informe o CPF no formato 000.000.000-00.',
         ]);
 
         $usuario->nome = $dados['nome'];
