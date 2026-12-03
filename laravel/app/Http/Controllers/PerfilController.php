@@ -39,15 +39,14 @@ class PerfilController extends Controller
         $usuario->email = $dados['email'];
         $usuario->telefone = $dados['telefone'] ?? null;
 
-        // o CPF só pode ser informado uma vez, depois fica bloqueado
-        if (! $usuario->cpf && ! empty($dados['cpf'])) {
-            $cpf = preg_replace('/\D/', '', $dados['cpf']);
+        $cpf = empty($dados['cpf']) ? null : preg_replace('/\D/', '', $dados['cpf']);
+        if ($cpf) {
             $cpfEmUso = $usuario->newQuery()->where('cpf', $cpf)->where('id', '!=', $usuario->id)->exists();
             if ($cpfEmUso) {
                 return back()->withErrors(['cpf' => 'Este CPF já está em outra conta.'])->withInput();
             }
-            $usuario->cpf = $cpf;
         }
+        $usuario->cpf = $cpf;
 
         $usuario->save();
 

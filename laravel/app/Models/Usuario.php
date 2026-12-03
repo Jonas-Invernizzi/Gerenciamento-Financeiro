@@ -49,12 +49,12 @@ class Usuario extends Authenticatable
         return mb_strtoupper($iniciais);
     }
 
-    public function cpfEscondido(): ?string
+    public function cpfFormatado(): ?string
     {
         if (! $this->cpf) {
             return null;
         }
-        return '•••.•••.•••-' . substr($this->cpf, -2);
+        return substr($this->cpf, 0, 3) . '.' . substr($this->cpf, 3, 3) . '.' . substr($this->cpf, 6, 3) . '-' . substr($this->cpf, 9, 2);
     }
 
 }
