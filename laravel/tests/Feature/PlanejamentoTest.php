@@ -231,24 +231,15 @@ class PlanejamentoTest extends TestCase
             ->assertDontSee('Ordenar por prioridade');
     }
 
-    public function test_projecao_usa_o_que_sobrou_no_mes(): void
+    public function test_nao_mostra_mais_a_projecao(): void
     {
         $usuario = $this->usuario();
         $usuario->movimentacoes()->create(['descricao' => 'Salário', 'tipo' => 'entrada', 'valor' => 3000, 'data' => now()]);
-        $usuario->movimentacoes()->create(['descricao' => 'Aluguel', 'tipo' => 'saida', 'valor' => 1000, 'data' => now()]);
-
-        $esperado = number_format(2000 * (13 - now()->month), 0, ',', '.');
 
         $this->actingAs($usuario)
             ->get('/planejamento')
-            ->assertSee('você pode guardar <strong>R$ ' . $esperado . '</strong> até o fim do ano', false);
-    }
-
-    public function test_projecao_sem_sobra_mostra_aviso(): void
-    {
-        $this->actingAs($this->usuario())
-            ->get('/planejamento')
-            ->assertSee('Neste mês ainda não sobrou dinheiro.')
+            ->assertOk()
+            ->assertDontSee('Projeção Norte')
             ->assertDontSee('Mantendo seu ritmo atual');
     }
 }
