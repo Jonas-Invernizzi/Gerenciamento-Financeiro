@@ -42,7 +42,7 @@ class UsuarioController extends Controller
     {
         $dados = $request->validate([
             'nome' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:usuarios',
+            'email' => 'required|string|email:rfc,filter|max:255|unique:usuarios',
             'senha' => 'required|string|min:8',
         ], [
             'nome.required' => 'Informe seu nome.',

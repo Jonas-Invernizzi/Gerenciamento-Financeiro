@@ -63,17 +63,59 @@ class PerfilTest extends TestCase
         $this->assertSame('12345678909', $usuario->cpf);
     }
 
-    public function test_cpf_nao_muda_depois_de_salvo(): void
+    public function test_cpf_pode_ser_trocado_depois_de_salvo(): void
     {
         $usuario = $this->usuario(['cpf' => '12345678909']);
+
+        $this->actingAs($usuario)->get('/perfil')->assertSee('value="123.456.789-09"', false);
 
         $this->actingAs($usuario)->put('/perfil', [
             'nome' => 'Maria Souza',
             'email' => 'maria@email.com',
-            'cpf' => '999.999.999-99',
-        ]);
+            'cpf' => '529.982.247-25',
+        ])->assertSessionHasNoErrors();
 
-        $this->assertSame('12345678909', $usuario->refresh()->cpf);
+        $this->assertSame('52998224725', $usuario->refresh()->cpf);
+    }
+
+    public function test_nao_deixa_usar_cpf_de_outra_conta(): void
+    {
+        $this->usuario(['email' => 'outra@email.com', 'cpf' => '52998224725']);
+        $usuario = $this->usuario();
+
+        $this->actingAs($usuario)
+            ->put('/perfil', ['nome' => 'Maria', 'email' => 'maria@email.com', 'cpf' => '529.982.247-25'])
+            ->assertSessionHasErrors(['cpf' => 'Este CPF já está em outra conta.']);
+
+        $this->assertNull($usuario->refresh()->cpf);
+    }
+
+    public function test_nao_aceita_cpf_invalido(): void
+    {
+        $usuario = $this->usuario();
+
+        foreach (['123.456.789-00', '111.111.111-11', '000.000.000-00'] as $cpf) {
+            $this->actingAs($usuario)
+                ->put('/perfil', ['nome' => 'Maria Souza', 'email' => 'maria@email.com', 'cpf' => $cpf])
+                ->assertSessionHasErrors(['cpf' => 'Este CPF não é válido.']);
+        }
+
+        $this->actingAs($usuario)
+            ->put('/perfil', ['nome' => 'Maria Souza', 'email' => 'maria@email.com', 'cpf' => '123456'])
+            ->assertSessionHasErrors(['cpf' => 'Informe o CPF no formato 000.000.000-00.']);
+
+        $this->assertNull($usuario->refresh()->cpf);
+    }
+
+    public function test_aceita_cpf_valido_sem_pontuacao(): void
+    {
+        $usuario = $this->usuario();
+
+        $this->actingAs($usuario)
+            ->put('/perfil', ['nome' => 'Maria Souza', 'email' => 'maria@email.com', 'cpf' => '52998224725'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('52998224725', $usuario->refresh()->cpf);
     }
 
     public function test_nao_deixa_usar_email_de_outra_conta(): void
@@ -84,6 +126,17 @@ class PerfilTest extends TestCase
         $this->actingAs($usuario)
             ->put('/perfil', ['nome' => 'Maria', 'email' => 'outra@email.com'])
             ->assertSessionHasErrors(['email' => 'Já existe uma conta com este e-mail.']);
+    }
+
+    public function test_nao_aceita_email_sem_dominio_completo(): void
+    {
+        $usuario = $this->usuario();
+
+        $this->actingAs($usuario)
+            ->put('/perfil', ['nome' => 'Maria', 'email' => 'maria@email'])
+            ->assertSessionHasErrors(['email' => 'Informe um e-mail válido.']);
+
+        $this->assertSame('maria@email.com', $usuario->refresh()->email);
     }
 
     public function test_salva_as_preferencias(): void

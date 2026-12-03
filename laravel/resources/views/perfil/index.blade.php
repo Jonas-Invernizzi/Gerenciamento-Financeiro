@@ -49,12 +49,8 @@
                     </label>
                     <label>
                         <span>CPF</span>
-                        @if ($usuario->cpf)
-                            <input type="text" value="{{ $usuario->cpfEscondido() }}" disabled>
-                        @else
-                            <input type="text" name="cpf" value="{{ old('cpf') }}" placeholder="000.000.000-00" inputmode="numeric"
-                                @error('cpf') aria-invalid="true" @enderror>
-                        @endif
+                        <input type="text" name="cpf" value="{{ old('cpf', $usuario->cpfFormatado()) }}" placeholder="000.000.000-00" inputmode="numeric"
+                            @error('cpf') aria-invalid="true" @enderror>
                         @error('cpf') <em class="erro">{{ $message }}</em> @enderror
                     </label>
                 </div>
