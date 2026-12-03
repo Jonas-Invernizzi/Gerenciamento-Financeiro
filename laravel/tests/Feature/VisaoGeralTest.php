@@ -86,8 +86,7 @@ class VisaoGeralTest extends TestCase
         $this->actingAs($this->usuario())
             ->get('/visao-geral')
             ->assertSeeInOrder(['Saldo disponível', 'R$ 0,00'])
-            ->assertSee('Nenhuma movimentação ainda.')
-            ->assertSee('Adicione suas entradas e saídas para receber dicas sobre os seus gastos.');
+            ->assertSee('Nenhuma movimentação ainda.');
     }
 
     public function test_calcula_saldo_entradas_e_saidas(): void
@@ -117,7 +116,7 @@ class VisaoGeralTest extends TestCase
             ->assertDontSee('Mais antiga');
     }
 
-    public function test_orcamento_usa_as_entradas_do_mes_como_limite(): void
+    public function test_nao_mostra_mais_orcamento_e_insight(): void
     {
         $usuario = $this->usuario();
         $this->movimentacao($usuario, ['tipo' => 'entrada', 'valor' => 1000]);
@@ -125,32 +124,16 @@ class VisaoGeralTest extends TestCase
 
         $this->actingAs($usuario)
             ->get('/visao-geral')
-            ->assertSeeInOrder(['Orçamento do mês', '25%', 'utilizado', 'Gasto', 'R$ 250', 'Limite', 'R$ 1.000'])
-            ->assertSee('Você está dentro do planejado');
+            ->assertOk()
+            ->assertDontSee('Orçamento do mês')
+            ->assertDontSee('Insight da Norte');
     }
 
-    public function test_avisa_quando_gasta_mais_do_que_entrou(): void
+    public function test_tem_o_botao_de_ocultar_saldo(): void
     {
-        $usuario = $this->usuario();
-        $this->movimentacao($usuario, ['tipo' => 'entrada', 'valor' => 100]);
-        $this->movimentacao($usuario, ['valor' => 150]);
-
-        $this->actingAs($usuario)
+        $this->actingAs($this->usuario())
             ->get('/visao-geral')
-            ->assertSee('150%')
-            ->assertSee('Você gastou mais do que entrou')
-            ->assertDontSee('Você está dentro do planejado');
-    }
-
-    public function test_insight_compara_os_gastos_com_o_mes_passado(): void
-    {
-        $usuario = $this->usuario();
-        $this->movimentacao($usuario, ['valor' => 1000, 'data' => now()->startOfMonth()->subMonth()]);
-        $this->movimentacao($usuario, ['valor' => 820]);
-
-        $this->actingAs($usuario)
-            ->get('/visao-geral')
-            ->assertSee('Você gastou 18% menos este mês do que no mês passado.');
+            ->assertSee('aria-label="Ocultar saldo"', false);
     }
 
     public function test_nao_mostra_dados_de_outro_usuario(): void
@@ -163,13 +146,5 @@ class VisaoGeralTest extends TestCase
             ->assertDontSee('Compra do outro')
             ->assertDontSee('5.000')
             ->assertSee('Nenhuma movimentação ainda.');
-    }
-
-    public function test_atalhos_levam_para_adicionar_e_pagar(): void
-    {
-        $this->actingAs($this->usuario())
-            ->get('/visao-geral')
-            ->assertSee('href="' . route('movimentacoes.criar', ['tipo' => 'entrada']) . '"', false)
-            ->assertSee('href="' . route('movimentacoes.criar', ['tipo' => 'saida']) . '"', false);
     }
 }
