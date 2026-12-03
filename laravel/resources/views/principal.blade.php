@@ -221,11 +221,11 @@
                 <span class="card__icon card__icon--blue">
                     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
                 </span>
-                <h3>Segurança em primeiro lugar</h3>
-                <p>Seus dados protegidos por criptografia e controle de acesso em todas as etapas.</p>
+                <h3>Proteção da senha com hash</h3>
+                <p>Sua senha é armazenada como hash, não em texto simples.</p>
                 <div class="secure">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
-                    <span><b>Seus dados estão seguros</b>Criptografia de ponta a ponta</span>
+                    <span><b>Senha protegida</b>Hash aplicado antes do armazenamento</span>
                 </div>
             </article>
         </div>
