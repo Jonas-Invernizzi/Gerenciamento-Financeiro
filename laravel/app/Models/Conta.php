@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Conta extends Model
+{
+    protected $table = 'contas';
+
+    protected $fillable = ['descricao', 'valor', 'vencimento', 'paga'];
+
+    protected $casts = [
+        'valor' => 'float',
+        'vencimento' => 'date',
+        'paga' => 'boolean',
+    ];
+
+    public function vencida(): bool
+    {
+        return ! $this->paga && $this->vencimento->lt(today());
+    }
+
+    public function situacao(): string
+    {
+        if ($this->paga) {
+            return 'Paga';
+        }
+
+        $dias = (int) today()->diffInDays($this->vencimento, false);
+
+        if ($dias == 0) {
+            return 'Vence hoje';
+        }
+        if ($dias == 1) {
+            return 'Vence amanhã';
+        }
+        if ($dias > 1) {
+            return 'Vence em ' . $dias . ' dias';
+        }
+        if ($dias == -1) {
+            return 'Venceu ontem';
+        }
+
+        return 'Venceu há ' . abs($dias) . ' dias';
+    }
+
+    public function valorFormatado(): string
+    {
+        return 'R$ ' . number_format($this->valor, 2, ',', '.');
+    }
+}
