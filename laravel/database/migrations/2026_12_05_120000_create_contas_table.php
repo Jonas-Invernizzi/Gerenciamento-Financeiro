@@ -16,6 +16,8 @@ return new class extends Migration
             $table->date('vencimento');
             $table->boolean('paga')->default(false);
             $table->timestamps();
+
+            $table->index(['usuario_id', 'paga', 'vencimento']);
         });
     }
 
