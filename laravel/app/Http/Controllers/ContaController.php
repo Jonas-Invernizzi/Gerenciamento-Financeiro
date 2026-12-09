@@ -6,6 +6,8 @@ use App\Models\Conta;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class ContaController extends Controller
 {
@@ -69,15 +71,22 @@ class ContaController extends Controller
             return redirect()->route('contas')->with('status', 'Esta conta já estava paga.');
         }
 
-        $conta->update(['paga' => true]);
+        try {
+            DB::transaction(function () use ($conta) {
+                $conta->update(['paga' => true]);
 
-        // o pagamento entra como saída nas movimentações, com a data de hoje
-        Auth::user()->movimentacoes()->create([
-            'descricao' => $conta->descricao,
-            'tipo' => 'saida',
-            'valor' => $conta->valor,
-            'data' => now()->format('Y-m-d'),
-        ]);
+                Auth::user()->movimentacoes()->create([
+                    'descricao' => $conta->descricao,
+                    'tipo' => 'saida',
+                    'valor' => $conta->valor,
+                    'data' => now()->format('Y-m-d'),
+                ]);
+            });
+        } catch (Throwable $erro) {
+            report($erro);
+
+            return redirect()->route('contas')->with('status', 'Não foi possível pagar a conta. Tente de novo.');
+        }
 
         return redirect()->route('contas')->with('status', 'Conta paga e lançada nas movimentações.');
     }

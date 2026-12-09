@@ -3,9 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\Conta;
+use App\Models\Movimentacao;
 use App\Models\Usuario;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 use Tests\TestCase;
 
 class ContasTest extends TestCase
@@ -139,6 +142,24 @@ class ContasTest extends TestCase
         $this->actingAs($usuario)->put('/contas/' . $conta->id . '/pagar');
 
         $this->assertSame(1, $usuario->movimentacoes()->count());
+    }
+
+    public function test_se_o_lancamento_falhar_a_conta_continua_em_aberto(): void
+    {
+        Exceptions::fake();
+        Movimentacao::creating(fn () => throw new RuntimeException('Falha ao gravar a movimentação'));
+
+        $usuario = $this->usuario();
+        $conta = $this->conta($usuario);
+
+        $this->actingAs($usuario)
+            ->put('/contas/' . $conta->id . '/pagar')
+            ->assertRedirect(route('contas'))
+            ->assertSessionHas('status', 'Não foi possível pagar a conta. Tente de novo.');
+
+        $this->assertFalse($conta->refresh()->paga);
+        $this->assertSame(0, $usuario->movimentacoes()->count());
+        Exceptions::assertReported(RuntimeException::class);
     }
 
     public function test_mostra_total_e_vencidas(): void
