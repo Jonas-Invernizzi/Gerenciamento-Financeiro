@@ -150,6 +150,25 @@ class ContasTest extends TestCase
         $this->assertSame(1, $this->usuario->movimentacoes()->count());
     }
 
+    public function test_dois_cliques_ao_mesmo_tempo_lancam_uma_saida_so(): void
+    {
+        $conta = $this->conta();
+
+        // simula o segundo clique chegando depois que a rota já carregou a conta em aberto
+        $this->app['router']->bind('conta', function (string $id) {
+            $conta = Conta::findOrFail($id);
+            Conta::whereKey($id)->update(['paga' => true]);
+
+            return $conta;
+        });
+
+        $this->actingAs($this->usuario)
+            ->put('/contas/' . $conta->id . '/pagar')
+            ->assertSessionHas('status', 'Esta conta já estava paga.');
+
+        $this->assertSame(0, $this->usuario->movimentacoes()->count());
+    }
+
     public function test_se_o_lancamento_falhar_a_conta_continua_em_aberto(): void
     {
         Exceptions::fake();

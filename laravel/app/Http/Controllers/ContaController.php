@@ -57,13 +57,13 @@ class ContaController extends Controller
 
     public function pagar(Conta $conta)
     {
-        if ($conta->paga) {
-            return redirect()->route('contas')->with('status', 'Esta conta já estava paga.');
-        }
-
         try {
-            DB::transaction(function () use ($conta) {
-                $conta->update(['paga' => true]);
+            $pagou = DB::transaction(function () use ($conta) {
+                $marcou = Conta::whereKey($conta->id)->emAberto()->update(['paga' => true]);
+
+                if ($marcou === 0) {
+                    return false;
+                }
 
                 Auth::user()->movimentacoes()->create([
                     'descricao' => $conta->descricao,
@@ -71,11 +71,17 @@ class ContaController extends Controller
                     'valor' => $conta->valor,
                     'data' => now()->format('Y-m-d'),
                 ]);
+
+                return true;
             });
         } catch (Throwable $erro) {
             report($erro);
 
             return redirect()->route('contas')->with('status', 'Não foi possível pagar a conta. Tente de novo.');
+        }
+
+        if (! $pagou) {
+            return redirect()->route('contas')->with('status', 'Esta conta já estava paga.');
         }
 
         return redirect()->route('contas')->with('status', 'Conta paga e lançada nas movimentações.');
