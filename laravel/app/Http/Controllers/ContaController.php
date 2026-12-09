@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ContaRequest;
 use App\Models\Conta;
+use App\Services\ContaService;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Throwable;
 
 class ContaController extends Controller
@@ -55,25 +55,10 @@ class ContaController extends Controller
         return redirect()->route('contas')->with('status', 'Conta excluída.');
     }
 
-    public function pagar(Conta $conta)
+    public function pagar(Conta $conta, ContaService $contaService)
     {
         try {
-            $pagou = DB::transaction(function () use ($conta) {
-                $marcou = Conta::whereKey($conta->id)->emAberto()->update(['paga' => true]);
-
-                if ($marcou === 0) {
-                    return false;
-                }
-
-                Auth::user()->movimentacoes()->create([
-                    'descricao' => $conta->descricao,
-                    'tipo' => 'saida',
-                    'valor' => $conta->valor,
-                    'data' => now()->format('Y-m-d'),
-                ]);
-
-                return true;
-            });
+            $pagou = $contaService->pagar($conta);
         } catch (Throwable $erro) {
             report($erro);
 
