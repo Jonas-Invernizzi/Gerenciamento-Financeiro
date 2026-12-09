@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,6 +24,16 @@ class Conta extends Model
     public function usuario(): BelongsTo
     {
         return $this->belongsTo(Usuario::class);
+    }
+
+    public function scopeEmAberto(Builder $query): void
+    {
+        $query->where('paga', false);
+    }
+
+    public function scopePagas(Builder $query): void
+    {
+        $query->where('paga', true);
     }
 
     public function vencida(): bool

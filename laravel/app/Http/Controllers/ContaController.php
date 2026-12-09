@@ -13,15 +13,14 @@ class ContaController extends Controller
     public function index()
     {
         $usuario = Auth::user();
-        $emAberto = fn () => $usuario->contas()->where('paga', false);
 
         return view('contas.index', [
-            'aPagar' => $emAberto()->orderBy('vencimento')->orderBy('id')
+            'aPagar' => $usuario->contas()->emAberto()->orderBy('vencimento')->orderBy('id')
                 ->paginate(10, ['*'], 'abertas')->withQueryString(),
-            'pagas' => $usuario->contas()->where('paga', true)->orderByDesc('vencimento')->orderByDesc('id')
+            'pagas' => $usuario->contas()->pagas()->orderByDesc('vencimento')->orderByDesc('id')
                 ->paginate(10, ['*'], 'pagas')->withQueryString(),
-            'total' => $emAberto()->sum('valor'),
-            'vencidas' => $emAberto()->whereDate('vencimento', '<', today())->count(),
+            'total' => $usuario->contas()->emAberto()->sum('valor'),
+            'vencidas' => $usuario->contas()->emAberto()->whereDate('vencimento', '<', today())->count(),
         ]);
     }
 
