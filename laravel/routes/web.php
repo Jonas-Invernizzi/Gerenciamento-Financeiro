@@ -28,10 +28,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/contas', [ContaController::class, 'index'])->name('contas');
     Route::get('/contas/criar', [ContaController::class, 'criar'])->name('contas.criar');
     Route::post('/contas', [ContaController::class, 'salvar'])->name('contas.salvar');
-    Route::get('/contas/{conta}/editar', [ContaController::class, 'editar'])->name('contas.editar');
-    Route::put('/contas/{conta}', [ContaController::class, 'atualizar'])->name('contas.atualizar');
-    Route::delete('/contas/{conta}', [ContaController::class, 'excluir'])->name('contas.excluir');
-    Route::put('/contas/{conta}/pagar', [ContaController::class, 'pagar'])->name('contas.pagar');
+    Route::get('/contas/{conta}/editar', [ContaController::class, 'editar'])->name('contas.editar')->can('update', 'conta');
+    Route::put('/contas/{conta}', [ContaController::class, 'atualizar'])->name('contas.atualizar')->can('update', 'conta');
+    Route::delete('/contas/{conta}', [ContaController::class, 'excluir'])->name('contas.excluir')->can('delete', 'conta');
+    Route::put('/contas/{conta}/pagar', [ContaController::class, 'pagar'])->name('contas.pagar')->can('update', 'conta');
 
     Route::get('/planejamento', [PlanejamentoController::class, 'index'])->name('planejamento');
     Route::get('/planejamento/criar', [PlanejamentoController::class, 'criar'])->name('planejamento.criar');

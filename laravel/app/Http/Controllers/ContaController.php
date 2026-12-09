@@ -40,15 +40,11 @@ class ContaController extends Controller
 
     public function editar(Conta $conta)
     {
-        $this->confereDono($conta);
-
         return view('contas.form', ['conta' => $conta]);
     }
 
     public function atualizar(Request $request, Conta $conta)
     {
-        $this->confereDono($conta);
-
         $conta->update($this->validar($request));
 
         return redirect()->route('contas')->with('status', 'Conta atualizada.');
@@ -56,8 +52,6 @@ class ContaController extends Controller
 
     public function excluir(Conta $conta)
     {
-        $this->confereDono($conta);
-
         $conta->delete();
 
         return redirect()->route('contas')->with('status', 'Conta excluída.');
@@ -65,8 +59,6 @@ class ContaController extends Controller
 
     public function pagar(Conta $conta)
     {
-        $this->confereDono($conta);
-
         if ($conta->paga) {
             return redirect()->route('contas')->with('status', 'Esta conta já estava paga.');
         }
@@ -89,13 +81,6 @@ class ContaController extends Controller
         }
 
         return redirect()->route('contas')->with('status', 'Conta paga e lançada nas movimentações.');
-    }
-
-    private function confereDono(Conta $conta)
-    {
-        if ($conta->usuario_id != Auth::id()) {
-            abort(404);
-        }
     }
 
     private function validar(Request $request)
