@@ -29,6 +29,11 @@ class Usuario extends Authenticatable
         return $this->hasMany(Movimentacao::class);
     }
 
+    public function assinaturas()
+    {
+        return $this->hasMany(Assinatura::class);
+    }
+
     public function metas()
     {
         return $this->hasMany(Meta::class);
