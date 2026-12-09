@@ -33,6 +33,12 @@ Depois é só abrir http://127.0.0.1:8000 no navegador.
 
 No Linux ou no Mac, troque `copy` por `cp` e `type nul >` por `touch`.
 
+## Assinaturas
+
+Tela para controlar os serviços pagos todo mês (Netflix, academia, internet). Dá para cadastrar, listar, editar e excluir, e ela mostra o total gasto por mês.
+
+Para acessar, entre na sua conta e clique em "Assinaturas" no menu, ou abra http://127.0.0.1:8000/assinaturas.
+
 ## Testes
 
 ```
