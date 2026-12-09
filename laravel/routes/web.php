@@ -7,6 +7,7 @@ use App\Http\Controllers\PlanejamentoController;
 use App\Http\Controllers\PrincipalController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\VisaoGeralController;
+use App\Http\Controllers\AssinaturaController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/planejamento/{meta}/editar', [PlanejamentoController::class, 'editar'])->name('planejamento.editar');
     Route::put('/planejamento/{meta}', [PlanejamentoController::class, 'atualizar'])->name('planejamento.atualizar');
     Route::delete('/planejamento/{meta}', [PlanejamentoController::class, 'excluir'])->name('planejamento.excluir');
+
+    Route::get('/assinaturas', [AssinaturaController::class, 'index'])->name('assinaturas');
+    Route::get('/assinaturas/criar', [AssinaturaController::class, 'criar'])->name('assinaturas.criar');
+    Route::post('/assinaturas', [AssinaturaController::class, 'salvar'])->name('assinaturas.salvar');
+    Route::get('/assinaturas/{id}/editar', [AssinaturaController::class, 'editar'])->name('assinaturas.editar');
+    Route::put('/assinaturas/{id}', [AssinaturaController::class, 'atualizar'])->name('assinaturas.atualizar');
+    Route::delete('/assinaturas/{id}', [AssinaturaController::class, 'excluir'])->name('assinaturas.excluir');
 
     Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil');
     Route::put('/perfil', [PerfilController::class, 'atualizar'])->name('perfil.atualizar');
