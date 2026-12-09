@@ -11,7 +11,7 @@ class Conta extends Model
     protected $fillable = ['descricao', 'valor', 'vencimento', 'paga'];
 
     protected $casts = [
-        'valor' => 'float',
+        'valor' => 'decimal:2',
         'vencimento' => 'date',
         'paga' => 'boolean',
     ];
@@ -47,6 +47,6 @@ class Conta extends Model
 
     public function valorFormatado(): string
     {
-        return 'R$ ' . number_format($this->valor, 2, ',', '.');
+        return 'R$ ' . number_format((float) $this->valor, 2, ',', '.');
     }
 }

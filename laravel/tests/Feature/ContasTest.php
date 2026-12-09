@@ -65,7 +65,7 @@ class ContasTest extends TestCase
 
         $conta = $usuario->contas()->first();
         $this->assertSame('Internet', $conta->descricao);
-        $this->assertSame(99.9, $conta->valor);
+        $this->assertSame('99.90', $conta->valor);
         $this->assertSame('2026-12-15', $conta->vencimento->format('Y-m-d'));
         $this->assertFalse($conta->paga);
     }
@@ -98,7 +98,7 @@ class ContasTest extends TestCase
 
         $conta->refresh();
         $this->assertSame('Aluguel de dezembro', $conta->descricao);
-        $this->assertSame(1250.0, $conta->valor);
+        $this->assertSame('1250.00', $conta->valor);
         $this->assertSame('2026-12-10', $conta->vencimento->format('Y-m-d'));
     }
 
