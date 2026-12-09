@@ -25,7 +25,7 @@
             <div>
                 <small>Total a pagar</small>
                 <strong>R$ {{ number_format($total, 2, ',', '.') }}</strong>
-                <em class="neutro">{{ $aPagar->count() }} {{ $aPagar->count() == 1 ? 'conta em aberto' : 'contas em aberto' }}</em>
+                <em class="neutro">{{ $aPagar->total() }} {{ $aPagar->total() == 1 ? 'conta em aberto' : 'contas em aberto' }}</em>
             </div>
         </article>
         <article>
@@ -45,12 +45,14 @@
         @empty
             <p class="vazio">Nenhuma conta em aberto.</p>
         @endforelse
+        @include('contas.paginacao', ['paginas' => $aPagar, 'nome' => 'Páginas das contas em aberto'])
 
         @if ($pagas->isNotEmpty())
             <div class="dia dia--espaco">Pagas</div>
             @foreach ($pagas as $conta)
                 @include('contas.linha', ['conta' => $conta])
             @endforeach
+            @include('contas.paginacao', ['paginas' => $pagas, 'nome' => 'Páginas das contas pagas'])
         @endif
     </div>
 @endsection

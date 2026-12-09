@@ -154,6 +154,30 @@ class ContasTest extends TestCase
             ->assertSeeInOrder(['Atrasada', 'Venceu há 3 dias', 'Futura', 'Vence em 2 dias', 'Pagas', 'Paga']);
     }
 
+    public function test_lista_vem_paginada(): void
+    {
+        $usuario = $this->usuario();
+        for ($i = 1; $i <= 12; $i++) {
+            $this->conta($usuario, [
+                'descricao' => sprintf('Conta %02d', $i),
+                'vencimento' => now()->addDays($i)->format('Y-m-d'),
+            ]);
+        }
+
+        $this->actingAs($usuario)
+            ->get('/contas')
+            ->assertSee('Conta 10')
+            ->assertDontSee('Conta 11')
+            ->assertSee('Página 1 de 2')
+            ->assertSeeInOrder(['R$ 14.400,00', '12 contas em aberto']);
+
+        $this->actingAs($usuario)
+            ->get('/contas?abertas=2')
+            ->assertSee('Conta 11')
+            ->assertSee('Conta 12')
+            ->assertDontSee('Conta 01');
+    }
+
     public function test_nao_ve_nem_mexe_na_conta_de_outro_usuario(): void
     {
         $outro = $this->usuario('outro@email.com');

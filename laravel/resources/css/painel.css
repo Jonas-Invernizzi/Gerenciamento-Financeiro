@@ -322,6 +322,11 @@ h1, h2, p { margin: 0; }
 .situacao--paga { background: #e2f5ef; color: #16816f; }
 .conta__pagar { min-height: 30px; padding: 6px 10px; border: 1px solid #cfe6e0; border-radius: 8px; background: #f3fbf9; color: #0c756c; font: inherit; font-size: 8px; font-weight: 700; cursor: pointer; }
 .conta__pagar:hover { background: #e3f4f0; }
+.paginacao { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; }
+.paginacao a, .paginacao span { display: inline-grid; place-items: center; min-height: 30px; padding: 6px 12px; border: 1px solid #cfe6e0; border-radius: 8px; font-size: 8px; font-weight: 700; color: #0c756c; }
+.paginacao a:hover { background: #e3f4f0; }
+.paginacao span { border-color: #edf1f0; color: #b5c2bf; }
+.paginacao small { font-size: 8px; color: #91a39f; }
 
 @media (max-width: 800px) {
     .conta { grid-template-columns: 42px 1fr auto 25px; }
