@@ -2,9 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ContaRequest;
 use App\Models\Conta;
-use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -31,9 +30,9 @@ class ContaController extends Controller
         return view('contas.form', ['conta' => new Conta(['vencimento' => now()])]);
     }
 
-    public function salvar(Request $request)
+    public function salvar(ContaRequest $request)
     {
-        Auth::user()->contas()->create($this->validar($request));
+        Auth::user()->contas()->create($request->dadosDaConta());
 
         return redirect()->route('contas')->with('status', 'Conta adicionada.');
     }
@@ -43,9 +42,9 @@ class ContaController extends Controller
         return view('contas.form', ['conta' => $conta]);
     }
 
-    public function atualizar(Request $request, Conta $conta)
+    public function atualizar(ContaRequest $request, Conta $conta)
     {
-        $conta->update($this->validar($request));
+        $conta->update($request->dadosDaConta());
 
         return redirect()->route('contas')->with('status', 'Conta atualizada.');
     }
@@ -81,30 +80,5 @@ class ContaController extends Controller
         }
 
         return redirect()->route('contas')->with('status', 'Conta paga e lançada nas movimentações.');
-    }
-
-    private function validar(Request $request)
-    {
-        $dados = $request->validate([
-            'descricao' => 'required|string|max:255',
-            'valor' => 'required|numeric|min:0.01|max:99999999',
-            'vencimento' => 'required|date_format:d/m/Y|after_or_equal:01/01/2000|before_or_equal:31/12/2100',
-        ], [
-            'descricao.required' => 'Informe a conta.',
-            'descricao.max' => 'A descrição pode ter no máximo 255 caracteres.',
-            'valor.required' => 'Informe o valor.',
-            'valor.numeric' => 'Informe um valor válido.',
-            'valor.min' => 'O valor precisa ser maior que zero.',
-            'valor.max' => 'O valor é alto demais.',
-            'vencimento.required' => 'Informe o vencimento.',
-            'vencimento.date_format' => 'Informe uma data válida no formato dd/mm/aaaa.',
-            'vencimento.after_or_equal' => 'O vencimento precisa ser de 2000 em diante.',
-            'vencimento.before_or_equal' => 'O vencimento precisa ser até 2100.',
-        ]);
-
-        // o campo vem como dd/mm/aaaa e o banco guarda aaaa-mm-dd
-        $dados['vencimento'] = Carbon::createFromFormat('d/m/Y', $dados['vencimento'])->format('Y-m-d');
-
-        return $dados;
     }
 }
