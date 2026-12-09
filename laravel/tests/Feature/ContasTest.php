@@ -5,9 +5,10 @@ namespace Tests\Feature;
 use App\Models\Conta;
 use App\Models\Movimentacao;
 use App\Models\Usuario;
+use Illuminate\Database\Eloquent\Factories\Sequence;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Exceptions;
-use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -15,28 +16,25 @@ class ContasTest extends TestCase
 {
     use RefreshDatabase;
 
+    private const DADOS_VALIDOS = [
+        'descricao' => 'Internet',
+        'valor' => '99.90',
+        'vencimento' => '15/12/2026',
+    ];
+
+    private Usuario $usuario;
+
     protected function setUp(): void
     {
         parent::setUp();
         $this->withoutVite();
+
+        $this->usuario = Usuario::factory()->create();
     }
 
-    private function usuario(string $email = 'maria@email.com'): Usuario
+    private function conta(array $dados = []): Conta
     {
-        return Usuario::create([
-            'nome' => 'Maria Souza',
-            'email' => $email,
-            'senha' => Hash::make('segredo123'),
-        ]);
-    }
-
-    private function conta(Usuario $usuario, array $mudar = []): Conta
-    {
-        return $usuario->contas()->create(array_merge([
-            'descricao' => 'Aluguel',
-            'valor' => 1200,
-            'vencimento' => now()->addDays(5)->format('Y-m-d'),
-        ], $mudar));
+        return Conta::factory()->for($this->usuario)->create($dados);
     }
 
     public function test_sem_login_vai_para_o_login(): void
@@ -46,7 +44,7 @@ class ContasTest extends TestCase
 
     public function test_tela_abre_e_aparece_no_menu(): void
     {
-        $this->actingAs($this->usuario())
+        $this->actingAs($this->usuario)
             ->get('/contas')
             ->assertOk()
             ->assertSee('Contas a pagar')
@@ -56,43 +54,52 @@ class ContasTest extends TestCase
 
     public function test_cadastra_conta(): void
     {
-        $usuario = $this->usuario();
-
-        $this->actingAs($usuario)
-            ->post('/contas', ['descricao' => 'Internet', 'valor' => '99.90', 'vencimento' => '15/12/2026'])
+        $this->actingAs($this->usuario)
+            ->post('/contas', self::DADOS_VALIDOS)
             ->assertRedirect(route('contas'))
             ->assertSessionHas('status', 'Conta adicionada.');
 
-        $conta = $usuario->contas()->first();
+        $conta = $this->usuario->contas()->first();
         $this->assertSame('Internet', $conta->descricao);
         $this->assertSame('99.90', $conta->valor);
         $this->assertSame('2026-12-15', $conta->vencimento->format('Y-m-d'));
         $this->assertFalse($conta->paga);
     }
 
-    public function test_campos_obrigatorios_e_invalidos(): void
+    public static function dadosInvalidos(): array
     {
-        $usuario = $this->usuario();
+        return [
+            'descrição vazia' => ['descricao', '', 'Informe a conta.'],
+            'descrição longa demais' => ['descricao', str_repeat('a', 256), 'A descrição pode ter no máximo 255 caracteres.'],
+            'valor vazio' => ['valor', '', 'Informe o valor.'],
+            'valor com letras' => ['valor', 'abc', 'Informe um valor válido.'],
+            'valor zero' => ['valor', '0', 'O valor precisa ser maior que zero.'],
+            'valor alto demais' => ['valor', '100000000', 'O valor é alto demais.'],
+            'vencimento vazio' => ['vencimento', '', 'Informe o vencimento.'],
+            'vencimento que não existe' => ['vencimento', '31/02/2026', 'Informe uma data válida no formato dd/mm/aaaa.'],
+            'vencimento em outro formato' => ['vencimento', '2026-12-15', 'Informe uma data válida no formato dd/mm/aaaa.'],
+            'vencimento antes de 2000' => ['vencimento', '31/12/1999', 'O vencimento precisa ser de 2000 em diante.'],
+            'vencimento depois de 2100' => ['vencimento', '01/01/2101', 'O vencimento precisa ser até 2100.'],
+        ];
+    }
 
-        $this->actingAs($usuario)
-            ->post('/contas', ['descricao' => '', 'valor' => '0', 'vencimento' => '31/02/2026'])
-            ->assertSessionHasErrors([
-                'descricao' => 'Informe a conta.',
-                'valor' => 'O valor precisa ser maior que zero.',
-                'vencimento' => 'Informe uma data válida no formato dd/mm/aaaa.',
-            ]);
+    #[DataProvider('dadosInvalidos')]
+    public function test_nao_cadastra_com_dado_invalido(string $campo, string $valor, string $mensagem): void
+    {
+        $this->actingAs($this->usuario)
+            ->post('/contas', [...self::DADOS_VALIDOS, $campo => $valor])
+            ->assertSessionHasErrors([$campo => $mensagem]);
 
-        $this->assertSame(0, $usuario->contas()->count());
+        $this->assertSame(0, Conta::count());
     }
 
     public function test_altera_conta(): void
     {
-        $usuario = $this->usuario();
-        $conta = $this->conta($usuario);
+        $conta = $this->conta(['descricao' => 'Aluguel']);
 
-        $this->actingAs($usuario)->get('/contas/' . $conta->id . '/editar')->assertOk()->assertSee('Aluguel');
+        $this->actingAs($this->usuario)->get('/contas/' . $conta->id . '/editar')->assertOk()->assertSee('Aluguel');
 
-        $this->actingAs($usuario)
+        $this->actingAs($this->usuario)
             ->put('/contas/' . $conta->id, ['descricao' => 'Aluguel de dezembro', 'valor' => '1250', 'vencimento' => '10/12/2026'])
             ->assertRedirect(route('contas'));
 
@@ -104,29 +111,27 @@ class ContasTest extends TestCase
 
     public function test_exclui_conta(): void
     {
-        $usuario = $this->usuario();
-        $conta = $this->conta($usuario);
+        $conta = $this->conta();
 
-        $this->actingAs($usuario)
+        $this->actingAs($this->usuario)
             ->delete('/contas/' . $conta->id)
             ->assertRedirect(route('contas'))
             ->assertSessionHas('status', 'Conta excluída.');
 
-        $this->assertSame(0, $usuario->contas()->count());
+        $this->assertModelMissing($conta);
     }
 
     public function test_marcar_como_paga_lanca_a_saida(): void
     {
-        $usuario = $this->usuario();
-        $conta = $this->conta($usuario, ['descricao' => 'Conta de luz', 'valor' => 180.5]);
+        $conta = $this->conta(['descricao' => 'Conta de luz', 'valor' => 180.5]);
 
-        $this->actingAs($usuario)
+        $this->actingAs($this->usuario)
             ->put('/contas/' . $conta->id . '/pagar')
             ->assertRedirect(route('contas'));
 
         $this->assertTrue($conta->refresh()->paga);
 
-        $movimentacao = $usuario->movimentacoes()->first();
+        $movimentacao = $this->usuario->movimentacoes()->first();
         $this->assertSame('Conta de luz', $movimentacao->descricao);
         $this->assertSame('saida', $movimentacao->tipo);
         $this->assertSame(180.5, $movimentacao->valor);
@@ -135,13 +140,14 @@ class ContasTest extends TestCase
 
     public function test_pagar_de_novo_nao_lanca_outra_saida(): void
     {
-        $usuario = $this->usuario();
-        $conta = $this->conta($usuario);
+        $conta = $this->conta();
 
-        $this->actingAs($usuario)->put('/contas/' . $conta->id . '/pagar');
-        $this->actingAs($usuario)->put('/contas/' . $conta->id . '/pagar');
+        $this->actingAs($this->usuario)->put('/contas/' . $conta->id . '/pagar');
+        $this->actingAs($this->usuario)
+            ->put('/contas/' . $conta->id . '/pagar')
+            ->assertSessionHas('status', 'Esta conta já estava paga.');
 
-        $this->assertSame(1, $usuario->movimentacoes()->count());
+        $this->assertSame(1, $this->usuario->movimentacoes()->count());
     }
 
     public function test_se_o_lancamento_falhar_a_conta_continua_em_aberto(): void
@@ -149,50 +155,47 @@ class ContasTest extends TestCase
         Exceptions::fake();
         Movimentacao::creating(fn () => throw new RuntimeException('Falha ao gravar a movimentação'));
 
-        $usuario = $this->usuario();
-        $conta = $this->conta($usuario);
+        $conta = $this->conta();
 
-        $this->actingAs($usuario)
+        $this->actingAs($this->usuario)
             ->put('/contas/' . $conta->id . '/pagar')
             ->assertRedirect(route('contas'))
             ->assertSessionHas('status', 'Não foi possível pagar a conta. Tente de novo.');
 
         $this->assertFalse($conta->refresh()->paga);
-        $this->assertSame(0, $usuario->movimentacoes()->count());
+        $this->assertSame(0, $this->usuario->movimentacoes()->count());
         Exceptions::assertReported(RuntimeException::class);
     }
 
     public function test_mostra_total_e_vencidas(): void
     {
-        $usuario = $this->usuario();
-        $this->conta($usuario, ['descricao' => 'Atrasada', 'valor' => 100, 'vencimento' => now()->subDays(3)->format('Y-m-d')]);
-        $this->conta($usuario, ['descricao' => 'Futura', 'valor' => 50, 'vencimento' => now()->addDays(2)->format('Y-m-d')]);
-        $this->conta($usuario, ['descricao' => 'Paga', 'valor' => 999, 'paga' => true]);
+        $this->conta(['descricao' => 'Atrasada', 'valor' => 100, 'vencimento' => now()->subDays(3)->toDateString()]);
+        $this->conta(['descricao' => 'Futura', 'valor' => 50, 'vencimento' => now()->addDays(2)->toDateString()]);
+        Conta::factory()->for($this->usuario)->paga()->create(['descricao' => 'Já quitada', 'valor' => 999]);
 
-        $this->actingAs($usuario)
+        $this->actingAs($this->usuario)
             ->get('/contas')
             ->assertSeeInOrder(['Total a pagar', 'R$ 150,00', 'Vencidas', '1'])
-            ->assertSeeInOrder(['Atrasada', 'Venceu há 3 dias', 'Futura', 'Vence em 2 dias', 'Pagas', 'Paga']);
+            ->assertSeeInOrder(['Atrasada', 'Venceu há 3 dias', 'Futura', 'Vence em 2 dias', 'Pagas', 'Já quitada']);
     }
 
     public function test_lista_vem_paginada(): void
     {
-        $usuario = $this->usuario();
-        for ($i = 1; $i <= 12; $i++) {
-            $this->conta($usuario, [
-                'descricao' => sprintf('Conta %02d', $i),
-                'vencimento' => now()->addDays($i)->format('Y-m-d'),
-            ]);
-        }
+        Conta::factory()->for($this->usuario)->count(12)
+            ->sequence(fn (Sequence $sequencia) => [
+                'descricao' => sprintf('Conta %02d', $sequencia->index + 1),
+                'vencimento' => now()->addDays($sequencia->index + 1)->toDateString(),
+            ])
+            ->create(['valor' => 1200]);
 
-        $this->actingAs($usuario)
+        $this->actingAs($this->usuario)
             ->get('/contas')
             ->assertSee('Conta 10')
             ->assertDontSee('Conta 11')
             ->assertSee('Página 1 de 2')
             ->assertSeeInOrder(['R$ 14.400,00', '12 contas em aberto']);
 
-        $this->actingAs($usuario)
+        $this->actingAs($this->usuario)
             ->get('/contas?abertas=2')
             ->assertSee('Conta 11')
             ->assertSee('Conta 12')
@@ -201,15 +204,13 @@ class ContasTest extends TestCase
 
     public function test_nao_ve_nem_mexe_na_conta_de_outro_usuario(): void
     {
-        $outro = $this->usuario('outro@email.com');
-        $conta = $this->conta($outro, ['descricao' => 'Conta do outro']);
-        $usuario = $this->usuario();
+        $conta = Conta::factory()->create(['descricao' => 'Conta do outro']);
 
-        $this->actingAs($usuario)->get('/contas')->assertDontSee('Conta do outro');
-        $this->actingAs($usuario)->get('/contas/' . $conta->id . '/editar')->assertNotFound();
-        $this->actingAs($usuario)->put('/contas/' . $conta->id, ['descricao' => 'Mudei', 'valor' => '1', 'vencimento' => '01/01/2027'])->assertNotFound();
-        $this->actingAs($usuario)->put('/contas/' . $conta->id . '/pagar')->assertNotFound();
-        $this->actingAs($usuario)->delete('/contas/' . $conta->id)->assertNotFound();
+        $this->actingAs($this->usuario)->get('/contas')->assertDontSee('Conta do outro');
+        $this->actingAs($this->usuario)->get('/contas/' . $conta->id . '/editar')->assertNotFound();
+        $this->actingAs($this->usuario)->put('/contas/' . $conta->id, self::DADOS_VALIDOS)->assertNotFound();
+        $this->actingAs($this->usuario)->put('/contas/' . $conta->id . '/pagar')->assertNotFound();
+        $this->actingAs($this->usuario)->delete('/contas/' . $conta->id)->assertNotFound();
 
         $conta->refresh();
         $this->assertSame('Conta do outro', $conta->descricao);

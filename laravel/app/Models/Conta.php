@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Conta extends Model
 {
+    use HasFactory;
+
     protected $table = 'contas';
 
     protected $fillable = ['descricao', 'valor', 'vencimento', 'paga'];
@@ -15,6 +19,11 @@ class Conta extends Model
         'vencimento' => 'date',
         'paga' => 'boolean',
     ];
+
+    public function usuario(): BelongsTo
+    {
+        return $this->belongsTo(Usuario::class);
+    }
 
     public function vencida(): bool
     {
