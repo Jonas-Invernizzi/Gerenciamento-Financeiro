@@ -21,7 +21,7 @@ class ContaPolicy
     private function somenteODono(Usuario $usuario, Conta $conta): Response
     {
         // 404 em vez de 403 para não revelar que a conta de outro usuário existe
-        return (int) $conta->usuario_id === $usuario->id
+        return $conta->usuario()->is($usuario)
             ? Response::allow()
             : Response::denyAsNotFound();
     }
