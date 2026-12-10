@@ -19,6 +19,10 @@
         <div class="alerta" role="status">{{ session('status') }}</div>
     @endif
 
+    @if (session('erro'))
+        <div class="alerta alerta--erro" role="alert">{{ session('erro') }}</div>
+    @endif
+
     <div class="resumo">
         <article>
             <span class="resumo__icone resumo__icone--saida">R$</span>

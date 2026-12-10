@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ContaRequest;
 use App\Models\Conta;
 use App\Services\ContaService;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
-use Throwable;
 
 class ContaController extends Controller
 {
@@ -59,10 +59,10 @@ class ContaController extends Controller
     {
         try {
             $pagou = $contaService->pagar($conta);
-        } catch (Throwable $erro) {
+        } catch (QueryException $erro) {
             report($erro);
 
-            return redirect()->route('contas')->with('status', 'Não foi possível pagar a conta. Tente de novo.');
+            return redirect()->route('contas')->with('erro', 'Não foi possível pagar a conta. Tente de novo.');
         }
 
         if (! $pagou) {

@@ -6,8 +6,10 @@ use App\Models\Conta;
 use App\Models\Movimentacao;
 use App\Models\Usuario;
 use Illuminate\Database\Eloquent\Factories\Sequence;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Exceptions;
+use PDOException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\TestCase;
@@ -169,20 +171,38 @@ class ContasTest extends TestCase
         $this->assertSame(0, $this->usuario->movimentacoes()->count());
     }
 
-    public function test_se_o_lancamento_falhar_a_conta_continua_em_aberto(): void
+    public function test_erro_do_banco_ao_pagar_avisa_e_deixa_a_conta_em_aberto(): void
     {
         Exceptions::fake();
-        Movimentacao::creating(fn () => throw new RuntimeException('Falha ao gravar a movimentação'));
+        Movimentacao::creating(fn () => throw new QueryException('sqlite', 'insert into movimentacoes', [], new PDOException('Banco fora do ar')));
+
+        $conta = $this->conta();
+
+        $this->actingAs($this->usuario)
+            ->followingRedirects()
+            ->put('/contas/' . $conta->id . '/pagar')
+            ->assertOk()
+            ->assertSee('Não foi possível pagar a conta. Tente de novo.')
+            ->assertSee('alerta--erro');
+
+        $this->assertFalse($conta->refresh()->paga);
+        $this->assertSame(0, $this->usuario->movimentacoes()->count());
+        Exceptions::assertReported(QueryException::class);
+    }
+
+    public function test_erro_de_programacao_ao_pagar_nao_vira_aviso_de_tente_de_novo(): void
+    {
+        Exceptions::fake();
+        Movimentacao::creating(fn () => throw new RuntimeException('Erro no código'));
 
         $conta = $this->conta();
 
         $this->actingAs($this->usuario)
             ->put('/contas/' . $conta->id . '/pagar')
-            ->assertRedirect(route('contas'))
-            ->assertSessionHas('status', 'Não foi possível pagar a conta. Tente de novo.');
+            ->assertServerError()
+            ->assertSessionMissing('erro');
 
         $this->assertFalse($conta->refresh()->paga);
-        $this->assertSame(0, $this->usuario->movimentacoes()->count());
         Exceptions::assertReported(RuntimeException::class);
     }
 

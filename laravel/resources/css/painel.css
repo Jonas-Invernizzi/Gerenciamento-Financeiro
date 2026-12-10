@@ -171,6 +171,7 @@ h1, h2, p { margin: 0; }
     color: var(--green-800);
     font-size: 12px;
 }
+.alerta--erro { border-color: #f0b9bd; background: #fcebed; color: #a33534; }
 
 .perfil { display: grid; grid-template-columns: 240px 1fr; align-items: start; gap: 17px; }
 
