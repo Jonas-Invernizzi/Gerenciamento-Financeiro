@@ -1,6 +1,7 @@
 <?php
 
 
+use App\Http\Controllers\ContaController;
 use App\Http\Controllers\MovimentacaoController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\PlanejamentoController;
@@ -23,6 +24,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/movimentacoes/{movimentacao}/editar', [MovimentacaoController::class, 'editar'])->name('movimentacoes.editar');
     Route::put('/movimentacoes/{movimentacao}', [MovimentacaoController::class, 'atualizar'])->name('movimentacoes.atualizar');
     Route::delete('/movimentacoes/{movimentacao}', [MovimentacaoController::class, 'excluir'])->name('movimentacoes.excluir');
+
+    Route::get('/contas', [ContaController::class, 'index'])->name('contas');
+    Route::get('/contas/criar', [ContaController::class, 'criar'])->name('contas.criar');
+    Route::post('/contas', [ContaController::class, 'salvar'])->name('contas.salvar');
+    Route::get('/contas/{conta}/editar', [ContaController::class, 'editar'])->name('contas.editar')->can('update', 'conta');
+    Route::put('/contas/{conta}', [ContaController::class, 'atualizar'])->name('contas.atualizar')->can('update', 'conta');
+    Route::delete('/contas/{conta}', [ContaController::class, 'excluir'])->name('contas.excluir')->can('delete', 'conta');
+    Route::put('/contas/{conta}/pagar', [ContaController::class, 'pagar'])->name('contas.pagar')->can('update', 'conta');
 
     Route::get('/planejamento', [PlanejamentoController::class, 'index'])->name('planejamento');
     Route::get('/planejamento/criar', [PlanejamentoController::class, 'criar'])->name('planejamento.criar');

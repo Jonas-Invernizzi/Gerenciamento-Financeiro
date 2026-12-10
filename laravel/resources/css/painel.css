@@ -171,6 +171,7 @@ h1, h2, p { margin: 0; }
     color: var(--green-800);
     font-size: 12px;
 }
+.alerta--erro { border-color: #f0b9bd; background: #fcebed; color: #a33534; }
 
 .perfil { display: grid; grid-template-columns: 240px 1fr; align-items: start; gap: 17px; }
 
@@ -307,6 +308,33 @@ h1, h2, p { margin: 0; }
 
 .vazio { padding: 26px 0 10px; text-align: center; font-size: 10px; color: #91a39f; }
 
+/* ---------- Contas a pagar ---------- */
+.dia--espaco { margin-top: 18px; }
+.conta { display: grid; grid-template-columns: 42px 1fr auto auto 25px; align-items: center; gap: 10px; padding: 12px 2px; border-bottom: 1px solid #edf1f0; }
+.conta .letra { font-size: 8px; }
+.conta div strong, .conta div small { display: block; }
+.conta div strong { font-size: 10px; color: #335751; }
+.conta div small { margin-top: 3px; font-size: 8px; color: #98a9a6; }
+.conta > b { text-align: right; font-size: 10px; color: #405f5a; }
+.conta > a { display: grid; place-items: center; padding: 4px; color: #9baba8; }
+.conta--paga div strong, .conta--paga > b { color: #91a39f; }
+.situacao { display: inline-block; margin: 2px 0 0 6px; white-space: nowrap; padding: 2px 6px; border-radius: 5px; background: #f2f6f5; font-weight: 700; color: #5d7671; }
+.situacao--vencida { background: #fcebed; color: #b1403f; }
+.situacao--paga { background: #e2f5ef; color: #16816f; }
+.conta__pagar { min-height: 30px; padding: 6px 10px; border: 1px solid #cfe6e0; border-radius: 8px; background: #f3fbf9; color: #0c756c; font: inherit; font-size: 8px; font-weight: 700; cursor: pointer; }
+.conta__pagar:hover { background: #e3f4f0; }
+.paginacao { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; }
+.paginacao a, .paginacao span { display: inline-grid; place-items: center; min-height: 30px; padding: 6px 12px; border: 1px solid #cfe6e0; border-radius: 8px; font-size: 8px; font-weight: 700; color: #0c756c; }
+.paginacao a:hover { background: #e3f4f0; }
+.paginacao span { border-color: #edf1f0; color: #b5c2bf; }
+.paginacao small { font-size: 8px; color: #91a39f; }
+
+@media (max-width: 800px) {
+    .conta { grid-template-columns: 42px 1fr auto 25px; }
+    .conta > form, .conta > span:empty { grid-column: 2 / -1; grid-row: 2; }
+    .conta > a { grid-column: 4; grid-row: 1; }
+}
+
 /* ---------- Visão geral ---------- */
 .saldo { overflow: hidden; border-radius: 20px; background: #0d665e; color: var(--white); box-shadow: 0 16px 36px rgba(22, 71, 65, .14); }
 .saldo__topo { display: flex; justify-content: space-between; padding: 25px 28px 22px; }
@@ -409,7 +437,7 @@ h1, h2, p { margin: 0; }
         inset: auto 0 0;
         z-index: 10;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         padding: 9px 8px max(9px, env(safe-area-inset-bottom));
         border-top: 1px solid var(--border);
         background: rgba(255, 255, 255, .96);

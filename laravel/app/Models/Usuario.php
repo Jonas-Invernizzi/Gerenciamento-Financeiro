@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Usuario extends Authenticatable
 {
+    use HasFactory;
+
     protected $table = 'usuarios';
 
     protected $fillable = ['nome', 'email', 'senha', 'telefone', 'cpf', 'notificacoes_gastos', 'resumo_semanal'];
@@ -32,6 +35,11 @@ class Usuario extends Authenticatable
     public function metas()
     {
         return $this->hasMany(Meta::class);
+    }
+
+    public function contas()
+    {
+        return $this->hasMany(Conta::class);
     }
 
     public function primeiroNome(): string

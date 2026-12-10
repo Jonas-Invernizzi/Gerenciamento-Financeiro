@@ -4,6 +4,7 @@
     $menu = [
         ['rota' => 'visao-geral', 'nome' => 'Visão geral', 'curto' => 'Início', 'icone' => 'inicio'],
         ['rota' => 'movimentacoes', 'nome' => 'Movimentações', 'curto' => 'Movimentos', 'icone' => 'movimentos'],
+        ['rota' => 'contas', 'nome' => 'Contas a pagar', 'curto' => 'Contas', 'icone' => 'contas'],
         ['rota' => 'planejamento', 'nome' => 'Planejamento', 'curto' => 'Planejar', 'icone' => 'planejar'],
         ['rota' => 'perfil', 'nome' => 'Meu perfil', 'curto' => 'Perfil', 'icone' => 'perfil'],
     ];

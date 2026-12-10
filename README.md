@@ -13,6 +13,16 @@ Analistas:
 - Pedro Testa Gabardo (Documentação)
 - Lucas Bortolotto Sangali (Git Hub) 
 
+## Telas
+
+- **Página principal** (`/`): apresentação do Norte, com os botões de entrar e criar conta.
+- **Login e criação de conta** (`/login` e `/register`): entrada no sistema e cadastro com nome, e-mail e senha.
+- **Visão geral** (`/visao-geral`): saldo e resumo do mês, com as movimentações recentes.
+- **Movimentações** (`/movimentacoes`): cadastro, edição e exclusão de entradas e saídas, com filtro por tipo.
+- **Contas a pagar** (`/contas`): cadastro das contas com vencimento, aviso das vencidas e botão de marcar como paga, que lança a saída nas movimentações.
+- **Planejamento** (`/planejamento`): metas de economia com o quanto já foi guardado.
+- **Perfil** (`/perfil`): dados pessoais (nome, e-mail, telefone, CPF) e troca de senha.
+
 ## Como rodar
 
 Precisa de PHP 8.2 ou mais novo, Composer e Node.
